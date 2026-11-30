@@ -1,8 +1,9 @@
 <script setup>
 import { useI18n } from '@/composables/useI18n'
+import { useInViewport } from '@/composables/useInViewport'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import profile from '@/data/profile.generated.json'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import SocialMediaButton from './SocialMediaButton.vue'
 
 const props = defineProps({
@@ -22,6 +23,10 @@ const props = defineProps({
 
 const { t } = useI18n()
 const { whatsappLink } = useWhatsApp()
+
+// O brilho do título só corre enquanto o rodapé está na tela
+const footerRef = ref(null)
+const footerInView = useInViewport(footerRef)
 
 const currentYear = computed(() => new Date().getFullYear())
 
@@ -46,7 +51,11 @@ const socialButtons = computed(() =>
 </script>
 
 <template>
-  <footer class="mt-16 border-t border-white/10 bg-black/30 backdrop-blur-sm z-99!">
+  <footer
+    ref="footerRef"
+    :class="{ 'is-paused': !footerInView }"
+    class="mt-16 border-t border-white/10 bg-black/30 backdrop-blur-sm z-99!"
+  >
     <div class="max-w-6xl mx-auto p-6 md:p-8 flex flex-col items-center">
       <!-- Seção principal — shimmer no título -->
       <div class="text-center mb-8">
@@ -139,22 +148,27 @@ const socialButtons = computed(() =>
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 60%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transform: translateX(-100%);
   animation: footer-shimmer 3.5s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes footer-shimmer {
   0% {
-    left: -60%;
+    transform: translateX(-100%);
   }
   50%,
   100% {
-    left: 160%;
+    transform: translateX(267%);
   }
+}
+
+.is-paused .footer-title::after {
+  animation-play-state: paused;
 }
 
 @media (max-width: 768px) {

@@ -1,21 +1,13 @@
 <script setup>
 import { useI18n } from '@/composables/useI18n'
+import { useInViewport } from '@/composables/useInViewport'
 import { splitImages } from '@/data/homeSplit'
-import { useHead } from '@unhead/vue'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import HomeSplitImage from './HomeSplitImage.vue'
 
 const { t, localizedPath } = useI18n()
 const router = useRouter()
-
-// Os fundos das portas são o maior elemento da primeira dobra: pré-carrega para adiantar o LCP
-useHead({
-  link: [
-    { rel: 'preconnect', href: 'https://images.unsplash.com' },
-    { rel: 'preload', as: 'image', href: splitImages.dev, fetchpriority: 'high' },
-    { rel: 'preload', as: 'image', href: splitImages.editor },
-  ],
-})
 
 const panels = [
   {
@@ -115,6 +107,10 @@ const nameStyle = computed(() => {
   }
 })
 
+// O brilho do nome só corre enquanto o hero está na tela
+const heroRef = ref(null)
+const heroInView = useInViewport(heroRef)
+
 // Nome em 3D leve: inclina seguindo o mouse (só em telas com mouse)
 const tilt = ref({ x: 0, y: 0 })
 let canTilt = false
@@ -150,7 +146,9 @@ onBeforeUnmount(() => {
 
 <template>
   <section
+    ref="heroRef"
     class="relative mx-auto flex min-h-svh max-w-7xl flex-col px-4 pt-24 pb-6 md:px-6 md:pt-28 2xl:max-w-[1400px]"
+    :class="{ 'is-paused': !heroInView }"
     aria-labelledby="home-hero-name"
   >
     <!-- Nome, atuação e frase -->
@@ -279,10 +277,12 @@ onBeforeUnmount(() => {
           @click.prevent="openPanel(panel)"
         >
           <div
-            class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            :style="{ backgroundImage: `url('${panel.image}')` }"
+            class="absolute inset-0 transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
             aria-hidden="true"
-          ></div>
+          >
+            <!-- A porta Dev é o LCP da home: <img> no HTML, com prioridade alta -->
+            <home-split-image :image="panel.image" :priority="panel.key === 'dev'" />
+          </div>
           <div
             class="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/15"
             aria-hidden="true"
@@ -358,10 +358,11 @@ onBeforeUnmount(() => {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
+  left: 0;
   width: 60%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: translateX(-100%);
   animation: shimmer 4s ease-in-out infinite;
   animation-delay: 3.6s;
   pointer-events: none;
@@ -369,12 +370,16 @@ onBeforeUnmount(() => {
 
 @keyframes shimmer {
   0% {
-    left: -60%;
+    transform: translateX(-100%);
   }
   40%,
   100% {
-    left: 160%;
+    transform: translateX(267%);
   }
+}
+
+.is-paused .shimmer-title::after {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

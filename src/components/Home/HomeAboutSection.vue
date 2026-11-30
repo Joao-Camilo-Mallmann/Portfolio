@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from '@/composables/useI18n'
+import { useInViewport } from '@/composables/useInViewport'
 import {
   getFallbackThumbnailUrl,
   getSmallThumbnailUrl,
@@ -32,6 +33,10 @@ const timecode = computed(() =>
   toTimecode(Math.floor(elapsedFrames.value / 24), elapsedFrames.value % 24),
 )
 
+// Fora da tela, animações e relógios da seção ficam parados
+const sectionRef = ref(null)
+const sectionInView = useInViewport(sectionRef)
+
 let shotTimer = null
 let timecodeTimer = null
 
@@ -56,9 +61,11 @@ onMounted(() => {
   if (terminalRef.value) terminalObserver.observe(terminalRef.value)
 
   shotTimer = setInterval(() => {
+    if (!sectionInView.value) return
     activeShot.value = (activeShot.value + 1) % siteShots.length
   }, 3200)
   timecodeTimer = setInterval(() => {
+    if (!sectionInView.value) return
     elapsedFrames.value += 3
   }, 125)
 })
@@ -92,6 +99,8 @@ const cardTo = (delay = 0) => ({
 <template>
   <section
     id="sobre"
+    ref="sectionRef"
+    :class="{ 'is-paused': !sectionInView }"
     class="relative scroll-mt-28 px-4 pt-20 md:px-6 md:pt-32"
     aria-labelledby="home-about-heading"
   >
@@ -200,8 +209,8 @@ const cardTo = (delay = 0) => ({
                   :key="shot"
                   :src="shot"
                   alt=""
-                  class="site-shot absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700"
-                  :class="index === activeShot ? 'opacity-100' : 'opacity-0'"
+                  class="site-shot absolute inset-x-0 top-0 h-[112%] w-full object-cover object-top transition-opacity duration-700"
+                  :class="index === activeShot ? 'is-active opacity-100' : 'opacity-0'"
                   loading="lazy"
                 />
               </div>
@@ -351,13 +360,15 @@ const cardTo = (delay = 0) => ({
             </div>
 
             <div class="film-holes min-w-0 flex-1 overflow-hidden py-4" aria-hidden="true">
-              <div class="film-track flex w-max gap-1.5">
+              <div
+                class="film-track flex w-max gap-1.5 opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+              >
                 <img
                   v-for="(project, index) in filmLoop"
                   :key="`${project.youtubeId}-${index}`"
                   :src="getSmallThumbnailUrl(project)"
                   alt=""
-                  class="aspect-video w-44 rounded object-cover grayscale-[35%] transition-[filter] duration-300 group-hover:grayscale-0 md:w-52"
+                  class="aspect-video w-44 rounded object-cover md:w-52"
                   loading="lazy"
                   @load="handleThumbLoad($event, project)"
                   @error="handleThumbError($event, project)"
@@ -411,15 +422,19 @@ const cardTo = (delay = 0) => ({
 
 /* Print do site desce devagar, como alguém rolando a página */
 .site-shot {
-  animation: site-scroll 9s ease-in-out infinite alternate;
+  animation: site-scroll 9s ease-in-out infinite alternate paused;
+}
+
+.site-shot.is-active {
+  animation-play-state: running;
 }
 
 @keyframes site-scroll {
   from {
-    object-position: 50% 0%;
+    transform: translateY(0);
   }
   to {
-    object-position: 50% 100%;
+    transform: translateY(-10.7%);
   }
 }
 
@@ -477,6 +492,11 @@ const cardTo = (delay = 0) => ({
   50% {
     opacity: 0;
   }
+}
+
+/* Seção fora da tela: nenhuma animação contínua roda */
+.is-paused :is(.film-track, .site-shot, .float-a, .float-b, .caret, .rec) {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

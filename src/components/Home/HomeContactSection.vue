@@ -3,6 +3,7 @@ import { useI18n } from '@/composables/useI18n'
 import { splitImages } from '@/data/homeSplit'
 import profile from '@/data/profile.generated.json'
 import { onBeforeUnmount, ref } from 'vue'
+import HomeSplitImage from './HomeSplitImage.vue'
 
 const { t, localizedPath } = useI18n()
 
@@ -106,11 +107,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
         @mouseleave="hoveredRoute = null"
       >
         <!-- Imagem que se abre em círculo a partir da seta -->
-        <span
-          class="reveal absolute inset-0 -z-10 bg-cover bg-center"
-          :style="{ backgroundImage: `url('${route.image}')` }"
-          aria-hidden="true"
-        >
+        <span class="reveal absolute inset-0 -z-10" aria-hidden="true">
+          <home-split-image :image="route.image" lazy />
           <span
             class="absolute inset-0 bg-linear-to-tr to-black/40"
             :class="route.tintClass"
