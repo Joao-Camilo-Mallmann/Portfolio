@@ -25,7 +25,7 @@ const clientChannels = channelOrder
         >
           <img
             :srcset="imageSrcset('me_home', 800)"
-            sizes="(min-width: 480px) 448px, 100vw"
+            sizes="(min-width: 480px) 448px, calc(100vw - 2rem)"
             src="/img/me_home.webp"
             :alt="t('editorAbout.photoAlt')"
             class="h-full w-full object-cover object-[50%_28%]"

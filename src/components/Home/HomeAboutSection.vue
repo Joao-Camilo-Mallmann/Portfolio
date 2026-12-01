@@ -125,7 +125,7 @@ const cardTo = (delay = 0) => ({
           transition: { type: 'spring', stiffness: 180, damping: 14 },
         }"
         :srcset="imageSrcset('me_home', 800)"
-        sizes="(min-width: 1024px) 300px, (min-width: 640px) 384px, 100vw"
+        sizes="(min-width: 1024px) 300px, (min-width: 640px) 384px, calc(100vw - 2rem)"
         src="/img/me_home.webp"
         :alt="t('home.about.photoAlt')"
         class="aspect-4/5 w-full rounded-3xl bg-surface-100 object-cover object-[50%_28%] ring-1 ring-white/10 sm:max-w-sm lg:max-w-none"
@@ -211,7 +211,7 @@ const cardTo = (delay = 0) => ({
                   v-for="(shot, index) in siteShots"
                   :key="shot"
                   :srcset="imageSrcset(shot, 1280)"
-                  sizes="(min-width: 1024px) 640px, 100vw"
+                  sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
                   :src="`/img/${shot}.webp`"
                   alt=""
                   class="site-shot absolute inset-x-0 top-0 h-[112%] w-full object-cover object-top transition-opacity duration-700"

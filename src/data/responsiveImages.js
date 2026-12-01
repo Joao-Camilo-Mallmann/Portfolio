@@ -1,5 +1,5 @@
 // Versões reduzidas em public/img: <nome>-<largura>.webp (o original é <nome>.webp)
-const WIDTHS = [320, 480, 640]
+const WIDTHS = [320, 480, 720]
 
 /**
  * Monta o srcset de uma imagem de public/img
