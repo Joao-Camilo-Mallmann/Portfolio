@@ -211,7 +211,7 @@ const cardTo = (delay = 0) => ({
                   v-for="(shot, index) in siteShots"
                   :key="shot"
                   :srcset="imageSrcset(shot, 1280)"
-                  sizes="(min-width: 1024px) 640px, calc(100vw - 2rem)"
+                  sizes="(min-width: 1648px) 869px, (min-width: 1024px) calc(58.33vw - 5.75rem), (min-width: 768px) calc(100vw - 6.5rem), calc(100vw - 4.5rem)"
                   :src="`/img/${shot}.webp`"
                   alt=""
                   class="site-shot absolute inset-x-0 top-0 h-[112%] w-full object-cover object-top transition-opacity duration-700"
@@ -295,7 +295,7 @@ const cardTo = (delay = 0) => ({
             <div class="relative h-40 md:h-44" aria-hidden="true">
               <img
                 :srcset="imageSrcset('brpd', 1280)"
-                sizes="(min-width: 1024px) 300px, 60vw"
+                sizes="(min-width: 1648px) 431px, (min-width: 1024px) calc(29.2vw - 3.1rem), (min-width: 768px) calc(63vw - 3.7rem), calc(63vw - 3rem)"
                 src="/img/brpd.webp"
                 alt=""
                 class="float-a absolute top-0 right-0 w-[70%] rounded-lg object-cover shadow-lg ring-1 ring-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:rotate-6"
@@ -303,7 +303,7 @@ const cardTo = (delay = 0) => ({
               />
               <img
                 :srcset="imageSrcset('painel-vimasi', 1280)"
-                sizes="(min-width: 1024px) 300px, 60vw"
+                sizes="(min-width: 1648px) 443px, (min-width: 1024px) calc(30vw - 3.2rem), (min-width: 768px) calc(64.8vw - 3.8rem), calc(64.8vw - 3.1rem)"
                 src="/img/painel-vimasi.webp"
                 alt=""
                 class="float-b absolute bottom-0 left-0 w-[72%] rounded-lg object-cover shadow-lg ring-1 ring-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-3 group-hover:-rotate-6"

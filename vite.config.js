@@ -41,6 +41,8 @@ export default defineConfig({
     dirStyle: 'nested',
     // Só as fontes realmente usadas na primeira dobra são pré-carregadas (ver App.vue)
     beastiesOptions: { preloadFonts: false },
+    // O beasties guarda as classes da página em cache global: em paralelo, uma rota perde o CSS para outra
+    concurrency: 1,
     includedRoutes() {
       return [
         '/',
