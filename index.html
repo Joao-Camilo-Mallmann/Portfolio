@@ -45,7 +45,6 @@
   </script>
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JJC4PCW2LZ"></script>
   <script>
     window.dataLayer = window.dataLayer || []
     function gtag() {
@@ -54,6 +53,18 @@
     gtag('js', new Date())
 
     gtag('config', 'G-JJC4PCW2LZ')
+
+    // A fila acima guarda os eventos; o script só baixa depois que a página carregou
+    window.addEventListener('load', function () {
+      const loadGtag = function () {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-JJC4PCW2LZ'
+        document.head.appendChild(script)
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(loadGtag, { timeout: 3000 })
+      else setTimeout(loadGtag, 1500)
+    })
   </script>
 </head>
 

@@ -19,7 +19,7 @@ export const getThumbnailUrl = ({ youtubeId, format }) =>
 export const getSmallThumbnailUrl = (project) =>
   project.format === 'short'
     ? getThumbnailUrl(project)
-    : `https://i.ytimg.com/vi/${project.youtubeId}/mqdefault.jpg`
+    : `https://i.ytimg.com/vi_webp/${project.youtubeId}/mqdefault.webp`
 
 export const getFallbackThumbnailUrl = ({ youtubeId }) =>
   `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`

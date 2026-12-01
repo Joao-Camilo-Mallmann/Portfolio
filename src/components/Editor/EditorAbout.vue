@@ -1,4 +1,5 @@
 <script setup>
+import { imageSrcset } from '@/data/responsiveImages'
 import { channelOrder, channels } from '@/data/editorProjects'
 import { useI18n } from '@/composables/useI18n'
 
@@ -23,6 +24,8 @@ const clientChannels = channelOrder
           class="relative aspect-4/5 overflow-hidden rounded-2xl border border-white/10 bg-black ring-1 ring-inset ring-white/5"
         >
           <img
+            :srcset="imageSrcset('me_home', 800)"
+            sizes="(min-width: 480px) 448px, 100vw"
             src="/img/me_home.webp"
             :alt="t('editorAbout.photoAlt')"
             class="h-full w-full object-cover object-[50%_28%]"

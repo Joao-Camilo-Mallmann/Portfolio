@@ -57,7 +57,7 @@ onUnmounted(() => {
         <div class="flex items-center gap-2 md:gap-3 group cursor-pointer" @click="navigateHome">
           <img
             v-motion
-            src="/img/eu.webp"
+            src="/img/eu-120.webp"
             alt="João Camilo"
             :hovered="{ scale: 1.03, transition: { type: 'spring', stiffness: 300, damping: 20 } }"
             :tapped="{ scale: 0.97 }"

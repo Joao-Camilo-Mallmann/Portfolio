@@ -7,12 +7,13 @@ import {
   thumbProjects,
   toTimecode,
 } from '@/data/editorProjects'
+import { imageSrcset } from '@/data/responsiveImages'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const { t } = useI18n()
 
 // Sites reais do portfólio Dev que passam dentro da janela do navegador
-const siteShots = ['/img/vimasi.webp', '/img/destinos.webp', '/img/smu.webp', '/img/STW.webp']
+const siteShots = ['vimasi', 'destinos', 'smu', 'STW']
 const activeShot = ref(0)
 
 // Linhas do terminal: aparecem uma a uma, como se fossem digitadas
@@ -123,6 +124,8 @@ const cardTo = (delay = 0) => ({
           rotate: 0,
           transition: { type: 'spring', stiffness: 180, damping: 14 },
         }"
+        :srcset="imageSrcset('me_home', 800)"
+        sizes="(min-width: 1024px) 300px, (min-width: 640px) 384px, 100vw"
         src="/img/me_home.webp"
         :alt="t('home.about.photoAlt')"
         class="aspect-4/5 w-full rounded-3xl bg-surface-100 object-cover object-[50%_28%] ring-1 ring-white/10 sm:max-w-sm lg:max-w-none"
@@ -207,7 +210,9 @@ const cardTo = (delay = 0) => ({
                 <img
                   v-for="(shot, index) in siteShots"
                   :key="shot"
-                  :src="shot"
+                  :srcset="imageSrcset(shot, 1280)"
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  :src="`/img/${shot}.webp`"
                   alt=""
                   class="site-shot absolute inset-x-0 top-0 h-[112%] w-full object-cover object-top transition-opacity duration-700"
                   :class="index === activeShot ? 'is-active opacity-100' : 'opacity-0'"
@@ -289,12 +294,16 @@ const cardTo = (delay = 0) => ({
           >
             <div class="relative h-40 md:h-44" aria-hidden="true">
               <img
+                :srcset="imageSrcset('brpd', 1280)"
+                sizes="(min-width: 1024px) 300px, 60vw"
                 src="/img/brpd.webp"
                 alt=""
                 class="float-a absolute top-0 right-0 w-[70%] rounded-lg object-cover shadow-lg ring-1 ring-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:rotate-6"
                 loading="lazy"
               />
               <img
+                :srcset="imageSrcset('painel-vimasi', 1280)"
+                sizes="(min-width: 1024px) 300px, 60vw"
                 src="/img/painel-vimasi.webp"
                 alt=""
                 class="float-b absolute bottom-0 left-0 w-[72%] rounded-lg object-cover shadow-lg ring-1 ring-white/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-3 group-hover:-rotate-6"
