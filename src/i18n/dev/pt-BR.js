@@ -83,6 +83,7 @@ export default {
     restricted: 'Restrito',
     visitSite: 'Visitar Site',
     viewSite: 'Ver Site',
+    watchTrailer: 'Assistir Trailer',
     code: 'Código',
     completed: 'Concluído',
     inProgress: 'Em Andamento',

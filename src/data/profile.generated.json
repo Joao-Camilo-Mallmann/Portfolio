@@ -98,8 +98,8 @@
         "en": "Vimasi Panel screenshot"
       },
       "description": {
-        "pt-BR": "SPA em React, TypeScript, Vite e Tailwind CSS v4 com motor de busca dimensional e tolerância para catálogo de +6.000 peças em 20 categorias. Automação em Python para extração de catálogos em PDF e persistência no Supabase (PostgreSQL, RLS).",
-        "en": "High-performance SPA built with React, TypeScript, Vite, and Tailwind CSS v4 featuring a dimensional search engine with tolerance matching for 6,000+ parts across 20 categories. Includes Python scripts for automated PDF parsing and persistence in Supabase (PostgreSQL, RLS)."
+        "pt-BR": "SPA em React, JavaScript, Vite e Tailwind CSS v4 com motor de busca dimensional e tolerância para catálogo de +6.000 peças em 20 categorias. Automação em Python para extração de catálogos em PDF e persistência no Supabase (PostgreSQL, RLS).",
+        "en": "High-performance SPA built with React, JavaScript, Vite, and Tailwind CSS v4 featuring a dimensional search engine with tolerance matching for 6,000+ parts across 20 categories. Includes Python scripts for automated PDF parsing and persistence in Supabase (PostgreSQL, RLS)."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -115,8 +115,8 @@
           "color": "#61dafb"
         },
         {
-          "label": "TypeScript",
-          "color": "#3178c6"
+          "label": "JavaScript",
+          "color": "#f7df1e"
         },
         {
           "label": "Tailwind v4",
@@ -300,6 +300,12 @@
           "icon": "pi pi-external-link",
           "url": "https://better-discord-rich-presence.netlify.app/",
           "type": "primary"
+        },
+        {
+          "labelKey": "watchTrailer",
+          "icon": "pi pi-youtube",
+          "url": "https://youtu.be/QW971RMKnO0",
+          "type": "secondary"
         },
         {
           "labelKey": "code",

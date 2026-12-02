@@ -248,7 +248,7 @@ const getTagChipStyle = (tag) => {
 
           <div class="flex gap-1.5">
             <a
-              v-for="link in project.links.slice(0, 2)"
+              v-for="link in project.links"
               :key="link.url"
               v-motion
               :href="link.url"

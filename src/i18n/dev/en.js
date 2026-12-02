@@ -83,6 +83,7 @@ export default {
     restricted: 'Restricted',
     visitSite: 'Visit Site',
     viewSite: 'View Site',
+    watchTrailer: 'Watch Trailer',
     code: 'Code',
     completed: 'Completed',
     inProgress: 'In Progress',
