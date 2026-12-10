@@ -10,6 +10,9 @@ const { t, localizedPath } = useI18n()
 
 const MAX_VIDEOS = 3
 
+// Título e subtítulo acompanham quantos canais têm aba (depende das playlists)
+const heading = `editorChannels.heading.${showcaseChannels.length >= 3 ? 'three' : 'two'}`
+
 const activeKey = ref(showcaseChannels[0]?.key ?? null)
 const tabRefs = ref([])
 
@@ -52,13 +55,13 @@ const onTabKeydown = (event, index) => {
         id="channels-heading"
         class="text-4xl font-black tracking-tight text-fg text-balance md:text-6xl"
       >
-        {{ t('editorChannels.titleStart') }}
-        <span class="text-editor">{{ t('editorChannels.titleHighlight') }}</span>{{
+        {{ t(`${heading}.titleStart`) }}
+        <span class="text-editor">{{ t(`${heading}.titleHighlight`) }}</span>{{
           t('editorChannels.titleEnd')
         }}
       </h2>
       <p class="mt-5 text-lg leading-relaxed text-fg-muted text-pretty">
-        {{ t('editorChannels.subtitle') }}
+        {{ t(`${heading}.subtitle`) }}
       </p>
     </header>
 

@@ -61,6 +61,12 @@ const knownChannels = {
     own: false,
     showcase: true,
   },
+  'UCKYx98Vc1XIlDFK_ZmXHy-w': {
+    key: 'jc',
+    avatar: '/img/channel-jc.webp',
+    own: true,
+    showcase: true,
+  },
   UCGzwBw0TKrErr4iA2o5C3mQ: {
     key: 'tutor',
     own: false,

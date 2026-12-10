@@ -68,11 +68,21 @@ export default {
 
   editorChannels: {
     eyebrow: 'Channels · Where I edit',
-    titleStart: 'Two channels,',
-    titleHighlight: 'two languages',
     titleEnd: '.',
-    subtitle:
-      'One channel is mine and I edit the other for Alves. Each needs a different pace: finance and video essays.',
+    heading: {
+      two: {
+        titleStart: 'Two channels,',
+        titleHighlight: 'two languages',
+        subtitle:
+          'One channel is mine and I edit the other for Alves. Each needs a different pace: finance and video essays.',
+      },
+      three: {
+        titleStart: 'Three channels,',
+        titleHighlight: 'three languages',
+        subtitle:
+          'Two channels are mine and I edit the third for Alves. Each needs a different pace: finance, podcast clips and video essays.',
+      },
+    },
     tabsLabel: 'Pick a channel',
     ownLabel: 'My channel',
     partnerLabel: 'Channel I edit',
@@ -89,6 +99,11 @@ export default {
         description:
           'Video essays about games, films, poetry and reflection. The pace here is more contemplative: music, silence and image working together so the narration can breathe.',
         roles: ['Narrative editing', 'Music and sound design', 'Color grading'],
+      },
+      jc: {
+        description:
+          'My channel of vertical podcast clips. I pick the moment, build the hook in the first seconds and tune pacing and captions so the Short holds until the end.',
+        roles: ['Clips', 'Hook and pacing', 'Captions'],
       },
     },
   },

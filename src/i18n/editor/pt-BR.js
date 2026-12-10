@@ -68,11 +68,21 @@ export default {
 
   editorChannels: {
     eyebrow: 'Canais · Onde eu edito',
-    titleStart: 'Dois canais,',
-    titleHighlight: 'duas linguagens',
     titleEnd: '.',
-    subtitle:
-      'Um canal é meu e o outro eu edito para o Alves. Cada um pede um ritmo diferente: finanças e ensaios em vídeo.',
+    heading: {
+      two: {
+        titleStart: 'Dois canais,',
+        titleHighlight: 'duas linguagens',
+        subtitle:
+          'Um canal é meu e o outro eu edito para o Alves. Cada um pede um ritmo diferente: finanças e ensaios em vídeo.',
+      },
+      three: {
+        titleStart: 'Três canais,',
+        titleHighlight: 'três linguagens',
+        subtitle:
+          'Dois canais são meus e o terceiro eu edito para o Alves. Cada um pede um ritmo diferente: finanças, cortes de podcast e ensaios em vídeo.',
+      },
+    },
     tabsLabel: 'Escolha um canal',
     ownLabel: 'Meu canal',
     partnerLabel: 'Canal que eu edito',
@@ -90,6 +100,11 @@ export default {
         description:
           'Ensaios em vídeo sobre jogos, filmes, poesia e reflexão. O ritmo aqui é mais contemplativo: trilha, silêncio e imagem trabalhando juntos para a narração respirar.',
         roles: ['Edição narrativa', 'Trilha e sound design', 'Color grading'],
+      },
+      jc: {
+        description:
+          'Meu canal de cortes de podcast em formato vertical. Escolho o trecho, monto o gancho dos primeiros segundos e ajusto ritmo e legendas para o Short segurar até o fim.',
+        roles: ['Cortes', 'Gancho e ritmo', 'Legendas'],
       },
     },
   },
