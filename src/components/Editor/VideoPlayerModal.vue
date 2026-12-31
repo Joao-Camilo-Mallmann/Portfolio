@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
@@ -121,7 +122,7 @@ onUnmounted(() => {
               class="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors duration-200 hover:text-fg"
             >
               <i class="pi pi-youtube"></i>
-              {{ t('editorPlayer.watchOnYoutube') }}
+              {{ t('editorPlayer.watchOnYoutube') }}<new-tab-hint />
             </a>
             <a
               :href="whatsappLink('reference', `https://youtu.be/${video.youtubeId}`)"
@@ -130,7 +131,7 @@ onUnmounted(() => {
               class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90"
             >
               <i class="pi pi-whatsapp"></i>
-              {{ t('editorPlayer.wantOneLikeThis') }}
+              {{ t('editorPlayer.wantOneLikeThis') }}<new-tab-hint />
             </a>
           </div>
         </div>

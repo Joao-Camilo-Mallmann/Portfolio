@@ -144,7 +144,7 @@ onUnmounted(() => {
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        :aria-label="t('editorTimeline.cta')"
+        :aria-label="`${t('editorTimeline.cta')} (${t('a11y.newTab')})`"
       >
         <i class="pi pi-whatsapp"></i>
         <span class="hidden sm:inline">{{ t('editorTimeline.cta') }}</span>

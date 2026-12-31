@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import EditorSection from '@/components/Editor/EditorSection.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
@@ -47,7 +48,7 @@ const handleImageLoad = (event, project) => {
         class="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-fg transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:self-end"
       >
         <i class="pi pi-whatsapp"></i>
-        {{ t('editorThumbs.cta') }}
+        {{ t('editorThumbs.cta') }}<new-tab-hint />
       </a>
     </header>
 

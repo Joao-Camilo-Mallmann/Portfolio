@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { toTimecode } from '@/data/editorProjects'
@@ -126,7 +127,7 @@ onUnmounted(() => {
           class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-8 text-base font-bold text-obsidian shadow-lg shadow-primary/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:text-lg"
         >
           <i class="pi pi-whatsapp text-lg"></i>
-          {{ t('editorHero.ctaPrimary') }}
+          {{ t('editorHero.ctaPrimary') }}<new-tab-hint />
         </a>
         <button
           type="button"

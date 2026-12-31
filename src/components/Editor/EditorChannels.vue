@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import EditorSection from '@/components/Editor/EditorSection.vue'
 import EditorProjectCard from '@/components/Editor/EditorProjectCard.vue'
 import { useI18n } from '@/composables/useI18n'
@@ -158,7 +159,7 @@ const onTabKeydown = (event, index) => {
             class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 font-semibold text-fg transition-colors duration-200 hover:border-primary/50 hover:text-primary"
           >
             <i class="pi pi-youtube"></i>
-            {{ t('editorChannels.seeChannel') }}
+            {{ t('editorChannels.seeChannel') }}<new-tab-hint />
           </a>
         </div>
       </div>

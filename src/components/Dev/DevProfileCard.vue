@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import DevCertifications from '@/components/Dev/DevCertifications.vue'
 import SectionTitle from '@/components/SectionTitle.vue'
@@ -25,16 +26,11 @@ const tasks = computed(() =>
     parts: text.split(KEYWORDS),
   })),
 )
-
-// As três primeiras entregas ganham destaque; as demais ficam menores
-const HIGHLIGHTS = 3
-const mainTasks = computed(() => tasks.value.slice(0, HIGHLIGHTS))
-const otherTasks = computed(() => tasks.value.slice(HIGHLIGHTS))
 </script>
 
 <template>
-  <div class="space-y-14 xl:space-y-20">
-    <div>
+  <div class="space-y-20 xl:space-y-32">
+    <div class="mx-auto mb-12 max-w-6xl">
       <section-title id="about-heading">
         {{ t('devProfile.experienceTitle') }}
       </section-title>
@@ -47,44 +43,24 @@ const otherTasks = computed(() => tasks.value.slice(HIGHLIGHTS))
       </p>
     </div>
 
-    <!-- Experiência Profissional -->
-    <div class="space-y-6">
+    <!-- Experiência Profissional: o cargo ocupa 40% e acompanha a leitura das entregas -->
+    <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-5 lg:gap-14">
       <div
-        class="relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-primary p-8 text-obsidian lg:flex-row lg:items-end lg:justify-between xl:p-12"
+        class="rounded-2xl bg-primary p-7 text-obsidian lg:sticky lg:top-28 lg:col-span-2 lg:self-start"
       >
-        <div>
-          <h3 class="mb-3 text-lg font-semibold">{{ t('devProfile.professionalExperience') }}</h3>
-          <h4
-            class="font-display text-4xl leading-none font-bold tracking-tight text-balance md:text-6xl"
-          >
-            {{ t('devProfile.jobTitle') }}
-          </h4>
-        </div>
-        <div class="lg:text-right">
-          <p class="text-xl font-semibold md:text-2xl">{{ t('devProfile.jobCompany') }}</p>
-          <p class="text-lg tabular-nums">{{ t('devProfile.jobPeriod') }}</p>
-        </div>
+        <h3 class="text-base font-semibold">{{ t('devProfile.professionalExperience') }}</h3>
+        <h4 class="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-balance">
+          {{ t('devProfile.jobTitle') }}
+        </h4>
+        <p class="mt-6 text-lg font-semibold">{{ t('devProfile.jobCompany') }}</p>
+        <p class="text-base tabular-nums">{{ t('devProfile.jobPeriod') }}</p>
       </div>
 
-      <!-- Lista em colunas, separada só por linhas: azul nas principais, neutra nas demais -->
-      <ul class="grid gap-x-8 gap-y-10 pt-6 lg:grid-cols-3">
+      <ul class="space-y-5 lg:col-span-3">
         <li
-          v-for="task in mainTasks"
+          v-for="task in tasks"
           :key="task.text"
-          class="border-t-4 border-primary pt-5 text-lg leading-relaxed text-pretty text-fg/85 md:text-xl md:leading-relaxed"
-        >
-          <template v-for="(part, i) in task.parts" :key="i"
-            ><strong v-if="i % 2" class="font-bold text-fg">{{ part }}</strong
-            ><template v-else>{{ part }}</template></template
-          >
-        </li>
-      </ul>
-      <ul class="grid gap-x-8 gap-y-8 pt-6 md:grid-cols-2 lg:grid-cols-6">
-        <li
-          v-for="(task, index) in otherTasks"
-          :key="task.text"
-          class="border-t border-white/20 pt-4 text-base leading-relaxed text-pretty text-fg-muted"
-          :class="index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'"
+          class="border-t border-white/20 pt-5 text-base leading-relaxed text-pretty text-fg/85 first:border-t-0 first:pt-0"
         >
           <template v-for="(part, i) in task.parts" :key="i"
             ><strong v-if="i % 2" class="font-bold text-fg">{{ part }}</strong
@@ -97,13 +73,13 @@ const otherTasks = computed(() => tasks.value.slice(HIGHLIGHTS))
     <dev-certifications />
 
     <!-- Formação Complementar -->
-    <div>
-      <h3 class="font-display text-3xl font-medium tracking-tight text-fg md:text-4xl">
+    <div class="mx-auto max-w-3xl">
+      <h3 class="text-center font-display text-3xl font-medium tracking-tight text-fg md:text-4xl">
         {{ t('devProfile.additionalTraining') }}
       </h3>
 
       <div class="mt-8">
-        <ul class="grid gap-6 md:grid-cols-2">
+        <ul class="grid gap-6">
           <li
             v-for="course in courses"
             :key="course.id"
@@ -140,7 +116,7 @@ const otherTasks = computed(() => tasks.value.slice(HIGHLIGHTS))
                 class="flex min-h-12 items-center gap-6 rounded-lg py-2 text-base text-fg-muted transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
               >
                 <span class="w-16 shrink-0 tabular-nums">{{ course.date.replace('-', '.') }}</span>
-                <span class="text-pretty">{{ course.title }}</span>
+                <span class="text-pretty">{{ course.title }}</span><new-tab-hint />
               </a>
             </li>
           </ul>

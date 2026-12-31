@@ -66,6 +66,9 @@
 .pi-external-link:before {
     content: "\e97f";
 }
+.pi-file-edit:before {
+    content: "\e989";
+}
 .pi-filter-slash:before {
     content: "\e993";
 }
@@ -89,6 +92,9 @@
 }
 .pi-lock:before {
     content: "\e9ca";
+}
+.pi-map:before {
+    content: "\e9cc";
 }
 .pi-mobile:before {
     content: "\e9d5";

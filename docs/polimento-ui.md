@@ -47,3 +47,4 @@ description: Princípios de polimento de interface (UI/UX) - tipografia, sombras
 - Card só quando agrupa algo que se clica ou se compara. Lista de textos usa colunas e linhas.
 - Desenho ou imagem entra quando explica algo, não para enfeitar.
 - **Referência: padrão visual do OFurry.** Sem card, ícone branco de traço simples com um único detalhe na cor primária e a explicação curta embaixo. Na página Dev, use `Dev/DevStackIcon.vue` como modelo.
+- **Varie as larguras para a página respirar.** Imagens e projetos podem ocupar a largura toda; textos longos ficam em `max-w-6xl` e listas curtas em `max-w-3xl` no centro. Não deixe todas as seções com 100% da tela.

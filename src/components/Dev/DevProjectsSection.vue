@@ -181,8 +181,7 @@ const projects = computed(() => {
         {{ t('devProjects.moreProjectsCta') }}
       </span>
       <span class="max-w-prose text-base leading-relaxed text-pretty text-fg-muted">
-        {{ t('devProjects.moreProjectsHint') }}
-      </span>
+        {{ t('devProjects.moreProjectsHint') }} </span><new-tab-hint />
     </a>
   </div>
 </template>

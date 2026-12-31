@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import EditorSection from '@/components/Editor/EditorSection.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
@@ -214,7 +215,7 @@ const onKeydown = (event, index) => {
             class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <i class="pi pi-whatsapp"></i>
-            {{ t('editorServices.cta') }}
+            {{ t('editorServices.cta') }}<new-tab-hint />
           </a>
         </div>
 
@@ -270,7 +271,7 @@ const onKeydown = (event, index) => {
         rel="noopener noreferrer"
         class="font-semibold text-primary underline-offset-4 hover:underline"
       >
-        {{ t('editorServices.monthlyCta') }}
+        {{ t('editorServices.monthlyCta') }}<new-tab-hint />
       </a>
     </p>
   </editor-section>

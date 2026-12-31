@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { computed } from 'vue'
@@ -62,7 +63,7 @@ const ctaText = computed(() => props.cta || t('editorFinalCta.cta'))
         class="relative mt-10 inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-primary px-10 text-lg font-bold text-obsidian shadow-xl shadow-primary/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         <i class="pi pi-whatsapp text-xl"></i>
-        {{ ctaText }}
+        {{ ctaText }}<new-tab-hint />
       </a>
       <slot />
     </div>

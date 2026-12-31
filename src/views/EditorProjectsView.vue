@@ -1,4 +1,5 @@
 <script setup>
+import NewTabHint from '@/components/NewTabHint.vue'
 import EditorFinalCta from '@/components/Editor/EditorFinalCta.vue'
 import EditorProjectCard from '@/components/Editor/EditorProjectCard.vue'
 import VideoPlayerModal from '@/components/Editor/VideoPlayerModal.vue'
@@ -236,7 +237,7 @@ const openPlayer = (project) => {
                 class="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-white/15 px-5 text-sm font-semibold text-fg transition-colors duration-200 hover:border-primary/50 hover:text-primary sm:self-center"
               >
                 <i class="pi pi-youtube"></i>
-                {{ t('editorProjects.openChannel') }}
+                {{ t('editorProjects.openChannel') }}<new-tab-hint />
               </a>
             </header>
 
@@ -269,7 +270,7 @@ const openPlayer = (project) => {
               class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-primary px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:self-center"
             >
               <i class="pi pi-whatsapp"></i>
-              {{ t('editorProjects.inlineCtaButton') }}
+              {{ t('editorProjects.inlineCtaButton') }}<new-tab-hint />
             </a>
           </div>
         </template>
@@ -282,7 +283,7 @@ const openPlayer = (project) => {
             class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/10 px-6 text-fg-muted transition-colors duration-200 hover:border-primary/40 hover:text-fg"
           >
             {{ t('editorProjects.playlistLink') }}
-            <i class="pi pi-external-link text-sm"></i>
+            <i class="pi pi-external-link text-sm"></i><new-tab-hint />
           </a>
         </div>
       </div>

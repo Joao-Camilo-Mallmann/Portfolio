@@ -9,7 +9,8 @@ import { useSeoHead } from '@/composables/useSeoHead'
 
 const { t } = useI18n()
 
-// Mesma largura e mesma borda esquerda em toda a página
+// Largura máxima da página. Projetos e certificados ocupam tudo; o texto fica mais estreito,
+// para a página respirar
 const CONTAINER = 'mx-auto max-w-7xl px-4 2xl:max-w-400 min-[137.5rem]:max-w-480'
 
 useSeoHead({
@@ -53,13 +54,16 @@ useSeoHead({
     <section
       v-motion-scroll-visible
       aria-labelledby="stack-heading"
-      :class="[CONTAINER, 'mb-32 scroll-mt-24 xl:mb-40']"
+      class="mx-auto mb-32 max-w-7xl scroll-mt-24 px-4 xl:mb-40"
     >
       <dev-stack-section />
     </section>
 
     <!-- Fun text -->
-    <p :class="[CONTAINER, 'mb-16 text-base text-fg-muted']" role="note">
+    <p
+      class="mx-auto mb-16 max-w-3xl px-4 text-center text-base text-pretty text-fg-muted"
+      role="note"
+    >
       {{ t('dev.funKonamiHint') }}
       <span class="mt-1 block text-sm">{{ t('dev.funPS') }}</span>
     </p>
