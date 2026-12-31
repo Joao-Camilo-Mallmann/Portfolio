@@ -27,6 +27,7 @@ description: Regras de estilização com Tailwind CSS v4 e sistema de cores sem�
 
 - Cada página tem **uma** cor primária: `--color-primary`. Ela é azul por padrão e laranja na área de editor.
 - O tema é definido na view, uma única vez: `useSeoHead({ theme: 'editor', ... })`. Isso coloca `data-theme` no `<html>` e troca a cor de tudo, inclusive do rodapé.
+- A Home usa `theme: 'home'`: a primária continua azul e `--color-secondary` vira laranja, para o rodapé mostrar as duas luzes. Nas outras páginas a segunda cor é transparente.
 - **Em componentes, use sempre `primary`:** `text-primary`, `bg-primary/20`, `border-primary`, `var(--color-primary)`. Assim o mesmo componente serve para qualquer página.
 - Use `dev` e `editor` diretamente **só quando as duas áreas aparecem juntas** (menu do `HeaderCore.vue` e página Home).
 - Não crie `props` de cor para repassar a cor da página, nem duplique um componente só para mudar a cor.

@@ -29,9 +29,7 @@ const contacts = [
 </script>
 
 <template>
-  <footer
-    class="relative mt-24 border-t border-white/15 bg-bg bg-[radial-gradient(ellipse_110%_150%_at_10%_130%,color-mix(in_srgb,var(--color-primary)_18%,transparent),transparent_75%)] py-20 xl:py-32"
-  >
+  <footer class="relative mt-24 border-t border-white/15 bg-bg footer-lights py-20 xl:py-32">
     <div class="mx-auto max-w-6xl px-4 md:px-6">
       <section-title size="lg">{{ t('footer.title') }}</section-title>
       <p class="mt-4 max-w-prose text-lg leading-relaxed text-pretty text-fg">
@@ -62,3 +60,20 @@ const contacts = [
     </div>
   </footer>
 </template>
+
+<style scoped>
+/* Luz da cor da página à esquerda; na Home, a segunda cor entra à direita */
+.footer-lights {
+  background-image:
+    radial-gradient(
+      ellipse 110% 150% at 10% 130%,
+      color-mix(in srgb, var(--color-primary) 18%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 80% 150% at 95% 130%,
+      color-mix(in srgb, var(--color-secondary) 18%, transparent),
+      transparent 75%
+    );
+}
+</style>

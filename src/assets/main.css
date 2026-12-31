@@ -11,6 +11,9 @@
   /* Cor da página atual: azul por padrão; [data-theme='editor'] troca para laranja */
   --color-primary: var(--color-dev);
 
+  /* Segunda cor da página: só a Home tem, porque mostra as duas áreas */
+  --color-secondary: transparent;
+
   /* Theme Colors */
   --color-bg: #121212;
   --color-surface-100: #1e1e1e; /* Cinza neutro suave */
@@ -33,6 +36,10 @@
    ======================================== */
 :root[data-theme='editor'] {
   --color-primary: var(--color-editor);
+}
+
+:root[data-theme='home'] {
+  --color-secondary: var(--color-editor);
 }
 
 /* Cores das redes, usadas pelo BaseButton ao passar o mouse */

@@ -10,6 +10,7 @@ import { useSeoHead } from '@/composables/useSeoHead'
 const { t } = useI18n()
 
 useSeoHead({
+  theme: 'home',
   path: '',
   title: () => t('seo.homeTitle'),
   description: () => t('seo.homeDescription'),
