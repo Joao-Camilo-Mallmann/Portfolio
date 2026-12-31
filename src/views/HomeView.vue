@@ -1,7 +1,6 @@
 <script setup>
 import BackgroundLights from '@/components/Dev/BackgroundLights.vue'
-import FooterContact from '@/components/FooterContact.vue'
-import HeaderCore from '@/components/HeaderCore.vue'
+import PageLayout from '@/components/PageLayout.vue'
 import HeroSection from '@/components/Home/HeroSection.vue'
 import HomeAboutSection from '@/components/Home/HomeAboutSection.vue'
 import HomeContactSection from '@/components/Home/HomeContactSection.vue'
@@ -23,11 +22,7 @@ useSeoHead({
 </script>
 
 <template>
-  <main
-    class="page-transition relative overflow-hidden"
-    role="main"
-    :aria-label="t('home.ariaLabel')"
-  >
+  <page-layout :label="t('home.ariaLabel')">
     <!-- Luzes de fundo nas duas cores do portfólio -->
     <template v-for="i in 6" :key="`dev-light-${i}`">
       <background-lights color="var(--color-dev)" />
@@ -36,14 +31,10 @@ useSeoHead({
       <background-lights color="var(--color-editor)" />
     </template>
 
-    <header-core />
-
     <hero-section />
 
     <home-about-section />
 
     <home-contact-section />
-
-    <footer-contact :cta-text="t('footer.ctaDefault')" />
-  </main>
+  </page-layout>
 </template>

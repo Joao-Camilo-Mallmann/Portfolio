@@ -2,13 +2,31 @@
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
 import { useI18n } from '@/composables/useI18n'
 import { onMounted, onUnmounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 
 const { t, localizedPath } = useI18n()
-const router = useRouter()
+
+// Cores próprias de cada área: aqui dev e editor aparecem juntos, então não usam a primária
+const NAV_ITEMS = [
+  { path: '/', icon: 'pi pi-home', label: 'home', color: 'hover:text-white hover:bg-white/10' },
+  {
+    path: '/dev',
+    icon: 'pi pi-code',
+    label: 'dev',
+    mobileLabel: 'developer',
+    color: 'hover:text-dev hover:bg-dev/10 hover:shadow-dev/20',
+  },
+  {
+    path: '/editor',
+    icon: 'pi pi-video',
+    label: 'editor',
+    mobileLabel: 'videoEditor',
+    color: 'hover:text-editor hover:bg-editor/10 hover:shadow-editor/20',
+  },
+]
 
 const mobileMenuOpen = ref(false)
 const isScrolled = ref(false)
+const menuButton = ref(null)
 
 function toggleMobileMenu() {
   mobileMenuOpen.value = !mobileMenuOpen.value
@@ -18,8 +36,11 @@ function closeMobileMenu() {
   mobileMenuOpen.value = false
 }
 
-function navigateHome() {
-  router.push(localizedPath('/'))
+// Esc fecha o menu e devolve o foco ao botão
+function handleEscape() {
+  if (!mobileMenuOpen.value) return
+  closeMobileMenu()
+  menuButton.value?.focus()
 }
 
 const handleScroll = () => {
@@ -50,76 +71,53 @@ onUnmounted(() => {
         ? 'bg-obsidian/80 backdrop-blur-md border-b border-white/10 py-2'
         : 'bg-transparent border-b border-transparent py-4',
     ]"
+    @keydown.esc="handleEscape"
   >
     <div class="max-w-6xl mx-auto px-4 md:px-6">
       <div class="flex items-center justify-between">
         <!-- Logo/Nome com foto -->
-        <div class="flex items-center gap-2 md:gap-3 group cursor-pointer" @click="navigateHome">
+        <router-link
+          :to="localizedPath('/')"
+          class="flex min-h-10 items-center gap-2 md:gap-3 group"
+        >
           <img
             v-motion
             src="/img/eu-120.webp"
-            alt="João Camilo"
+            alt=""
             :hovered="{ scale: 1.03, transition: { type: 'spring', stiffness: 300, damping: 20 } }"
             :tapped="{ scale: 0.97 }"
             class="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover ring-1 ring-white/20 transition-colors duration-300"
           />
           <span
-            class="text-white font-semibold text-base md:text-lg group-hover:text-dev transition-colors duration-300"
+            class="text-white font-semibold text-base md:text-lg group-hover:text-primary transition-colors duration-300"
           >
             João Camilo
           </span>
-        </div>
+        </router-link>
 
         <div class="flex items-center gap-2 md:gap-4">
           <!-- Navegação Desktop -->
-          <nav class="hidden md:flex items-center gap-4">
+          <nav :aria-label="t('a11y.mainNav')" class="hidden md:flex items-center gap-4">
             <router-link
+              v-for="item in NAV_ITEMS"
+              :key="item.path"
               v-motion
-              :to="localizedPath('/')"
+              :to="localizedPath(item.path)"
               :hovered="{
                 scale: 1.03,
                 y: -2,
                 transition: { type: 'spring', stiffness: 300, damping: 20 },
               }"
               :tapped="{ scale: 0.97 }"
-              class="text-gray-300 hover:text-white transition duration-300 px-3 py-2 min-h-10 rounded-lg hover:bg-white/10 hover:shadow-lg flex items-center gap-2 group"
+              class="text-gray-300 aria-[current=page]:text-primary transition duration-300 px-3 py-2 min-h-10 rounded-lg hover:shadow-lg flex items-center gap-2 group"
+              :class="item.color"
             >
               <i
-                class="pi pi-home text-sm transition-transform duration-300 group-hover:scale-110"
+                :class="item.icon"
+                class="text-sm transition-transform duration-300 group-hover:scale-110"
+                aria-hidden="true"
               ></i>
-              <span>{{ t('header.home') }}</span>
-            </router-link>
-            <router-link
-              v-motion
-              :to="localizedPath('/dev')"
-              :hovered="{
-                scale: 1.03,
-                y: -2,
-                transition: { type: 'spring', stiffness: 300, damping: 20 },
-              }"
-              :tapped="{ scale: 0.97 }"
-              class="text-gray-300 hover:text-dev transition duration-300 px-3 py-2 min-h-10 rounded-lg hover:bg-dev/10 hover:shadow-lg hover:shadow-dev/20 flex items-center gap-2 group"
-            >
-              <i
-                class="pi pi-code text-sm transition-transform duration-300 group-hover:scale-110"
-              ></i>
-              <span>{{ t('header.dev') }}</span>
-            </router-link>
-            <router-link
-              v-motion
-              :to="localizedPath('/editor')"
-              :hovered="{
-                scale: 1.03,
-                y: -2,
-                transition: { type: 'spring', stiffness: 300, damping: 20 },
-              }"
-              :tapped="{ scale: 0.97 }"
-              class="text-gray-300 hover:text-editor transition duration-300 px-3 py-2 min-h-10 rounded-lg hover:bg-editor/10 hover:shadow-lg hover:shadow-editor/20 flex items-center gap-2 group"
-            >
-              <i
-                class="pi pi-video text-sm transition-transform duration-300 group-hover:scale-110"
-              ></i>
-              <span>{{ t('header.editor') }}</span>
+              <span>{{ t(`header.${item.label}`) }}</span>
             </router-link>
           </nav>
 
@@ -127,11 +125,14 @@ onUnmounted(() => {
 
           <!-- Menu Mobile Button -->
           <button
+            ref="menuButton"
             v-motion
+            type="button"
             :hovered="{ scale: 1.05 }"
             :tapped="{ scale: 0.95 }"
             class="md:hidden text-gray-300 hover:text-white min-w-10 min-h-10 flex items-center justify-center rounded-lg transition duration-300"
-            :aria-label="t('header.menu')"
+            :aria-label="t(mobileMenuOpen ? 'a11y.closeMenu' : 'header.menu')"
+            aria-controls="menu-mobile"
             :aria-expanded="mobileMenuOpen"
             @click="toggleMobileMenu"
           >
@@ -149,46 +150,29 @@ onUnmounted(() => {
         leave-from-class="opacity-100 translate-y-0"
         leave-to-class="opacity-0 -translate-y-4"
       >
-        <div v-show="mobileMenuOpen" class="md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
-          <nav class="flex flex-col gap-2">
+        <div
+          v-show="mobileMenuOpen"
+          id="menu-mobile"
+          class="md:hidden mt-4 pb-4 border-t border-white/10 pt-4"
+        >
+          <nav :aria-label="t('a11y.mainNav')" class="flex flex-col gap-2">
             <router-link
+              v-for="item in NAV_ITEMS"
+              :key="item.path"
               v-motion
-              :to="localizedPath('/')"
+              :to="localizedPath(item.path)"
               :hovered="{ x: 8 }"
               :tapped="{ scale: 0.98 }"
-              class="text-gray-300 hover:text-white transition duration-300 px-3 py-3 rounded-lg hover:bg-white/10 hover:shadow-md flex items-center gap-3 group"
+              class="text-gray-300 aria-[current=page]:text-primary transition duration-300 px-3 py-3 rounded-lg hover:shadow-md flex items-center gap-3 group"
+              :class="item.color"
               @click="closeMobileMenu"
             >
               <i
-                class="pi pi-home text-base transition-transform duration-300 group-hover:scale-110"
+                :class="item.icon"
+                class="text-base transition-transform duration-300 group-hover:scale-110"
+                aria-hidden="true"
               ></i>
-              <span>{{ t('header.home') }}</span>
-            </router-link>
-            <router-link
-              v-motion
-              :to="localizedPath('/dev')"
-              :hovered="{ x: 8 }"
-              :tapped="{ scale: 0.98 }"
-              class="text-gray-300 hover:text-dev transition duration-300 px-3 py-3 rounded-lg hover:bg-dev/10 hover:shadow-md hover:shadow-dev/20 flex items-center gap-3 group"
-              @click="closeMobileMenu"
-            >
-              <i
-                class="pi pi-code text-base transition-transform duration-300 group-hover:scale-110"
-              ></i>
-              <span>{{ t('header.developer') }}</span>
-            </router-link>
-            <router-link
-              v-motion
-              :to="localizedPath('/editor')"
-              :hovered="{ x: 8 }"
-              :tapped="{ scale: 0.98 }"
-              class="text-gray-300 hover:text-editor transition duration-300 px-3 py-3 rounded-lg hover:bg-editor/10 hover:shadow-md hover:shadow-editor/20 flex items-center gap-3 group"
-              @click="closeMobileMenu"
-            >
-              <i
-                class="pi pi-video text-base transition-transform duration-300 group-hover:scale-110"
-              ></i>
-              <span>{{ t('header.videoEditor') }}</span>
+              <span>{{ t(`header.${item.mobileLabel ?? item.label}`) }}</span>
             </router-link>
           </nav>
         </div>

@@ -1,4 +1,7 @@
 <script setup>
+import BaseButton from '@/components/BaseButton.vue'
+import NewTabHint from '@/components/NewTabHint.vue'
+import SectionTitle from '@/components/SectionTitle.vue'
 import { useI18n } from '@/composables/useI18n'
 import profile from '@/data/profile.generated.json'
 import { imageSrcset } from '@/data/responsiveImages'
@@ -7,15 +10,13 @@ import { computed } from 'vue'
 const { t, locale } = useI18n()
 const githubProfileUrl = profile.identity.links.github
 
-const BUTTON_NEUTRAL = 'border-border bg-surface-100 text-fg hover:border-dev/50 hover:text-dev'
-
 // Escala de 12 colunas: principal ocupa 6 e os demais 3
 const LAYOUTS = {
   primary: {
     card: 'max-xl:order-first md:col-span-12 xl:col-span-6',
     media: 'rounded-2xl',
     title: 'text-2xl font-bold xl:text-3xl',
-    primaryButton: 'border-dev bg-dev text-obsidian hover:bg-dev/85',
+    tone: 'primary',
     text: 'text-base xl:text-lg',
     sizes: '(min-width: 1280px) 50vw, 100vw',
   },
@@ -23,7 +24,7 @@ const LAYOUTS = {
     card: 'md:col-span-6 xl:col-span-3',
     media: 'rounded-xl',
     title: 'text-xl font-semibold',
-    primaryButton: BUTTON_NEUTRAL,
+    tone: 'neutral',
     text: 'text-base',
     sizes: '(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw',
   },
@@ -84,12 +85,9 @@ const projects = computed(() => {
 
 <template>
   <div class="mb-12 xl:mb-16">
-    <h2
-      id="projects-heading"
-      class="font-display text-4xl font-medium tracking-tight text-balance text-fg md:text-6xl"
-    >
+    <section-title id="projects-heading">
       {{ t('devProjects.mainTitle') }}
-    </h2>
+    </section-title>
     <p class="mt-4 text-lg text-pretty text-fg-muted">{{ t('devProjects.subtitle') }}</p>
   </div>
 
@@ -111,13 +109,13 @@ const projects = computed(() => {
         :alt="project.imageAlt"
         width="1280"
         height="720"
-        class="mb-5 aspect-video w-full object-cover object-top outline-1 outline-white/10 transition-[outline-color] duration-200 group-has-[.project-card-link:hover]:outline-dev"
+        class="mb-5 aspect-video w-full object-cover object-top outline-1 outline-white/10 transition-[outline-color] duration-200 group-has-[.project-card-link:hover]:outline-primary"
         :class="project.layout.media"
         loading="lazy"
       />
 
       <h3
-        class="mb-2 text-balance text-fg transition-colors duration-200 group-has-[.project-card-link:hover]:text-dev"
+        class="mb-2 text-balance text-fg transition-colors duration-200 group-has-[.project-card-link:hover]:text-primary"
         :class="project.layout.title"
       >
         <a
@@ -127,7 +125,7 @@ const projects = computed(() => {
           rel="noopener noreferrer"
           class="project-card-link"
         >
-          {{ project.title }}
+          {{ project.title }}<new-tab-hint />
         </a>
         <template v-else>{{ project.title }}</template>
       </h3>
@@ -147,21 +145,16 @@ const projects = computed(() => {
 
       <div class="mt-5 flex min-h-12 flex-wrap items-center gap-3">
         <!-- z-20: cada botão fica acima do link do card e mantém o próprio destino -->
-        <a
+        <base-button
           v-for="link in project.links"
           :key="link.url"
-          v-motion
           :href="link.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`${link.label}: ${project.title}`"
-          class="relative z-20 flex min-h-12 flex-1 items-center sm:flex-none justify-center gap-2 rounded-xl border px-4 py-3 text-base font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dev"
-          :class="link.type === 'primary' ? project.layout.primaryButton : BUTTON_NEUTRAL"
-          :tapped="{ scale: 0.96 }"
+          :icon="link.icon"
+          :tone="link.type === 'primary' ? project.layout.tone : 'neutral'"
+          class="relative z-20 flex-1 sm:flex-none"
         >
-          <i :class="link.icon" class="text-xl" aria-hidden="true"></i>
-          {{ link.label }}
-        </a>
+          {{ link.label }}<span class="sr-only">: {{ project.title }}</span>
+        </base-button>
         <span
           v-if="project.links.length === 0"
           class="flex items-center gap-2 text-sm text-fg-muted"
@@ -176,15 +169,15 @@ const projects = computed(() => {
       :href="githubProfileUrl"
       target="_blank"
       rel="noopener noreferrer"
-      class="group flex flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-dev"
+      class="group flex flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary"
       :class="inviteClass"
     >
       <span
-        class="mb-5 flex min-h-32 flex-1 items-center justify-center rounded-xl bg-dev/10 transition-colors duration-200 group-hover:bg-dev/20 md:aspect-video md:max-h-64 md:flex-none"
+        class="mb-5 flex min-h-32 flex-1 items-center justify-center rounded-xl bg-primary/10 transition-colors duration-200 group-hover:bg-primary/20 md:aspect-video md:max-h-64 md:flex-none"
       >
-        <i class="pi pi-github text-5xl text-dev" aria-hidden="true"></i>
+        <i class="pi pi-github text-5xl text-primary" aria-hidden="true"></i>
       </span>
-      <span class="mb-2 text-xl font-semibold text-balance text-fg group-hover:text-dev">
+      <span class="mb-2 text-xl font-semibold text-balance text-fg group-hover:text-primary">
         {{ t('devProjects.moreProjectsCta') }}
       </span>
       <span class="max-w-prose text-base leading-relaxed text-pretty text-fg-muted">
@@ -208,7 +201,7 @@ const projects = computed(() => {
 }
 
 .project-card:has(.project-card-link:focus-visible) {
-  outline: 2px solid var(--color-dev);
+  outline: 2px solid var(--color-primary);
   outline-offset: 8px;
 }
 </style>

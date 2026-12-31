@@ -65,7 +65,7 @@ export const routes = [
 
 // Scroll behavior (exportado para uso no ViteSSG)
 export const scrollBehavior = () => {
-  return { top: 0, behavior: 'smooth' }
+  return { top: 0 }
 }
 
 // Configuração de navegação e guards

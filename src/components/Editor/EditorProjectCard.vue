@@ -45,7 +45,7 @@ const handleImageError = (event) => {
 
 <template>
   <article
-    class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-100 ring-1 ring-inset ring-white/5 transition-colors duration-300 hover:border-editor/40"
+    class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-100 ring-1 ring-inset ring-white/5 transition-colors duration-300 hover:border-primary/40"
   >
     <div
       class="relative overflow-hidden bg-black"
@@ -64,7 +64,7 @@ const handleImageError = (event) => {
       ></div>
 
       <span
-        class="absolute top-3 left-3 rounded-full border border-white/10 bg-black/70 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-editor backdrop-blur-sm"
+        class="absolute top-3 left-3 rounded-full border border-white/10 bg-black/70 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-primary backdrop-blur-sm"
       >
         {{ toTimecode(project.duration) }}
       </span>
@@ -77,7 +77,7 @@ const handleImageError = (event) => {
       </span>
 
       <span
-        class="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-full bg-editor text-obsidian shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-110"
+        class="absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary text-obsidian shadow-lg shadow-black/40 transition-transform duration-300 group-hover:scale-110"
         aria-hidden="true"
       >
         <i class="pi pi-play ml-0.5 text-sm"></i>
@@ -85,7 +85,7 @@ const handleImageError = (event) => {
     </div>
 
     <div class="flex flex-1 flex-col p-5">
-      <p class="mb-2 font-mono text-xs tracking-wide text-editor">
+      <p class="mb-2 font-mono text-xs tracking-wide text-primary">
         {{ t('editorProjectCard.channelPrefix') }} {{ channelName }}
       </p>
       <h3 class="mb-4 line-clamp-2 text-lg leading-snug font-bold text-fg text-balance">
@@ -95,14 +95,14 @@ const handleImageError = (event) => {
         class="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4 text-sm text-fg-muted"
       >
         <span>{{ serviceLabel }}</span>
-        <span class="font-semibold tabular-nums text-editor">{{ project.year }}</span>
+        <span class="font-semibold tabular-nums text-primary">{{ project.year }}</span>
       </div>
     </div>
 
     <!-- Área clicável cobrindo o card inteiro -->
     <button
       type="button"
-      class="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-editor"
+      class="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       :aria-label="`${t('editorProjectCard.play')}: ${project.title}`"
       @click="emit('play', project)"
     ></button>

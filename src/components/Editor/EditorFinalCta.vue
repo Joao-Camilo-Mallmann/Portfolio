@@ -47,7 +47,7 @@ const ctaText = computed(() => props.cta || t('editorFinalCta.cta'))
         <template v-if="title">{{ title }}</template>
         <template v-else>
           {{ t('editorFinalCta.titleStart') }}
-          <span class="text-editor">{{ t('editorFinalCta.titleHighlight') }}</span>{{
+          <span class="text-primary">{{ t('editorFinalCta.titleHighlight') }}</span>{{
             t('editorFinalCta.titleEnd')
           }}
         </template>
@@ -59,7 +59,7 @@ const ctaText = computed(() => props.cta || t('editorFinalCta.cta'))
         :href="whatsappLink('general')"
         target="_blank"
         rel="noopener noreferrer"
-        class="relative mt-10 inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-editor px-10 text-lg font-bold text-obsidian shadow-xl shadow-editor/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor"
+        class="relative mt-10 inline-flex min-h-16 items-center justify-center gap-3 rounded-full bg-primary px-10 text-lg font-bold text-obsidian shadow-xl shadow-primary/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         <i class="pi pi-whatsapp text-xl"></i>
         {{ ctaText }}
@@ -73,7 +73,7 @@ const ctaText = computed(() => props.cta || t('editorFinalCta.cta'))
 .cta-panel {
   background-image: radial-gradient(
     ellipse 60% 55% at 50% 0%,
-    color-mix(in srgb, var(--color-editor) 18%, transparent),
+    color-mix(in srgb, var(--color-primary) 18%, transparent),
     transparent 70%
   );
 }

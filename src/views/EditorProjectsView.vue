@@ -3,8 +3,7 @@ import EditorFinalCta from '@/components/Editor/EditorFinalCta.vue'
 import EditorProjectCard from '@/components/Editor/EditorProjectCard.vue'
 import VideoPlayerModal from '@/components/Editor/VideoPlayerModal.vue'
 import WhatsAppFloatingButton from '@/components/Editor/WhatsAppFloatingButton.vue'
-import FooterContact from '@/components/FooterContact.vue'
-import HeaderCore from '@/components/HeaderCore.vue'
+import PageLayout from '@/components/PageLayout.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSeoHead } from '@/composables/useSeoHead'
 import { useWhatsApp } from '@/composables/useWhatsApp'
@@ -18,6 +17,7 @@ const route = useRoute()
 
 useSeoHead({
   path: 'editor/projetos',
+  theme: 'editor',
   title: () => t('editorProjects.seoTitle'),
   description: () => t('editorProjects.seoDescription'),
   keywords: () => t('editorProjects.seoKeywords'),
@@ -81,18 +81,15 @@ const openPlayer = (project) => {
 </script>
 
 <template>
-  <main
-    class="page-transition relative min-h-screen overflow-x-clip"
-    role="main"
-    :aria-label="t('editorProjects.ariaLabel')"
-  >
-    <header-core />
-
+  <page-layout :label="t('editorProjects.ariaLabel')" whatsapp>
     <div class="mx-auto max-w-6xl px-4 pt-32 md:px-6 md:pt-40">
       <nav aria-label="Breadcrumb" class="mb-8 font-mono text-xs tracking-wider text-fg-muted">
         <ol class="flex items-center gap-2">
           <li>
-            <router-link :to="localizedPath('/editor')" class="transition-colors hover:text-editor">
+            <router-link
+              :to="localizedPath('/editor')"
+              class="transition-colors hover:text-primary"
+            >
               {{ t('editorProjects.breadcrumbEditor') }}
             </router-link>
           </li>
@@ -102,12 +99,12 @@ const openPlayer = (project) => {
       </nav>
 
       <header v-motion-scroll-visible class="max-w-4xl">
-        <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+        <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
           {{ t('editorProjects.eyebrow') }}
         </p>
         <h1 class="text-4xl font-black tracking-tight text-fg text-balance md:text-7xl">
           {{ t('editorProjects.titleStart') }}
-          <span class="text-editor">{{ t('editorProjects.titleHighlight') }}</span>
+          <span class="text-primary">{{ t('editorProjects.titleHighlight') }}</span>
           {{ t('editorProjects.titleEnd') }}
         </h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted text-pretty">
@@ -132,10 +129,10 @@ const openPlayer = (project) => {
               v-for="option in typeOptions"
               :key="option.value"
               type="button"
-              class="min-h-10 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-editor"
+              class="min-h-10 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               :class="
                 typeFilter === option.value
-                  ? 'border-editor bg-editor text-obsidian'
+                  ? 'border-primary bg-primary text-obsidian'
                   : 'border-white/10 text-fg-muted hover:border-white/25 hover:text-fg'
               "
               :aria-pressed="typeFilter === option.value"
@@ -157,10 +154,10 @@ const openPlayer = (project) => {
               v-for="option in channelOptions"
               :key="option.value"
               type="button"
-              class="min-h-10 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-editor"
+              class="min-h-10 cursor-pointer rounded-full border px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               :class="
                 channelFilter === option.value
-                  ? 'border-editor bg-editor text-obsidian'
+                  ? 'border-primary bg-primary text-obsidian'
                   : 'border-white/10 text-fg-muted hover:border-white/25 hover:text-fg'
               "
               :aria-pressed="channelFilter === option.value"
@@ -185,7 +182,7 @@ const openPlayer = (project) => {
           <p class="text-fg-muted">{{ t('editorProjects.empty') }}</p>
           <button
             type="button"
-            class="mt-6 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 font-semibold text-fg hover:border-editor/50"
+            class="mt-6 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 font-semibold text-fg hover:border-primary/50"
             @click="clearFilters"
           >
             <i class="pi pi-filter-slash text-sm"></i>
@@ -203,7 +200,7 @@ const openPlayer = (project) => {
                   v-if="group.channel.avatar"
                   :src="group.channel.avatar"
                   :alt="''"
-                  class="h-14 w-14 rounded-full border-2 border-editor bg-white object-cover"
+                  class="h-14 w-14 rounded-full border-2 border-primary bg-white object-cover"
                 />
                 <span
                   v-else
@@ -220,7 +217,7 @@ const openPlayer = (project) => {
                     {{ group.channel.name }}
                     <span
                       v-if="group.channel.own"
-                      class="rounded-full border border-editor/30 bg-editor/10 px-2.5 py-0.5 text-xs font-semibold text-editor"
+                      class="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary"
                     >
                       {{ t('editorProjects.ownChannel') }}
                     </span>
@@ -236,7 +233,7 @@ const openPlayer = (project) => {
                 :href="group.channel.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-white/15 px-5 text-sm font-semibold text-fg transition-colors duration-200 hover:border-editor/50 hover:text-editor sm:self-center"
+                class="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-white/15 px-5 text-sm font-semibold text-fg transition-colors duration-200 hover:border-primary/50 hover:text-primary sm:self-center"
               >
                 <i class="pi pi-youtube"></i>
                 {{ t('editorProjects.openChannel') }}
@@ -260,7 +257,7 @@ const openPlayer = (project) => {
           <!-- CTA depois do primeiro canal -->
           <div
             v-if="groupIndex === 0"
-            class="mb-16 flex flex-col gap-5 rounded-2xl border border-editor/30 bg-editor/10 p-6 ring-1 ring-inset ring-editor/15 sm:flex-row sm:items-center sm:justify-between md:p-8"
+            class="mb-16 flex flex-col gap-5 rounded-2xl border border-primary/30 bg-primary/10 p-6 ring-1 ring-inset ring-primary/15 sm:flex-row sm:items-center sm:justify-between md:p-8"
           >
             <p class="text-xl font-bold text-fg text-balance md:text-2xl">
               {{ t('editorProjects.inlineCtaText') }}
@@ -269,7 +266,7 @@ const openPlayer = (project) => {
               :href="whatsappLink('general')"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-editor px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor sm:self-center"
+              class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-primary px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:self-center"
             >
               <i class="pi pi-whatsapp"></i>
               {{ t('editorProjects.inlineCtaButton') }}
@@ -282,7 +279,7 @@ const openPlayer = (project) => {
             :href="PLAYLIST_URL"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/10 px-6 text-fg-muted transition-colors duration-200 hover:border-editor/40 hover:text-fg"
+            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/10 px-6 text-fg-muted transition-colors duration-200 hover:border-primary/40 hover:text-fg"
           >
             {{ t('editorProjects.playlistLink') }}
             <i class="pi pi-external-link text-sm"></i>
@@ -308,9 +305,7 @@ const openPlayer = (project) => {
       </div>
     </editor-final-cta>
 
-    <footer-contact variant="editor" :cta-text="t('footer.ctaDefault')" />
-
     <whats-app-floating-button />
     <video-player-modal :video="activeVideo" @close="activeVideo = null" />
-  </main>
+  </page-layout>
 </template>

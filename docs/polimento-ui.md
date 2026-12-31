@@ -39,3 +39,11 @@ description: Princípios de polimento de interface (UI/UX) - tipografia, sombras
 - **Transition/GPU (Super Dicas):**
   - NUNCA submeta a diretiva `transition-all`. Acione propriedades específicas para salvar processamento (ex: `transition-opacity`, `transition-transform`). Tailwind resolve transformações por conta.
   - Use `will-change-transform` pontualmente e com parcimônia quando um elemento animado realmente precisar de ajuda da GPU.
+
+## Evitar Cara de IA
+
+- Títulos de seção são texto sólido, sem degradê. O nome metálico do banner da página Dev é a única exceção.
+- Sem fundo em degradê nos cards, sem manchas de luz soltas atrás do conteúdo (a Home é a exceção atual) e sem ícone genérico em cima de cada texto.
+- Card só quando agrupa algo que se clica ou se compara. Lista de textos usa colunas e linhas.
+- Desenho ou imagem entra quando explica algo, não para enfeitar.
+- **Referência: padrão visual do OFurry.** Sem card, ícone branco de traço simples com um único detalhe na cor primária e a explicação curta embaixo. Na página Dev, use `Dev/DevStackIcon.vue` como modelo.

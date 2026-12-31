@@ -23,6 +23,15 @@ description: Regras de estilização com Tailwind CSS v4 e sistema de cores sem�
   - `--color-cyan-glow: #06b6d4` (linhas e anéis de projeção holográfica)
 - **IMPORTANTE:** Não existe mais o arquivo `tailwind.config.js` - toda configuração é feita via CSS usando `@theme`
 
+### Cor Primária da Página (OBRIGATÓRIO)
+
+- Cada página tem **uma** cor primária: `--color-primary`. Ela é azul por padrão e laranja na área de editor.
+- O tema é definido na view, uma única vez: `useSeoHead({ theme: 'editor', ... })`. Isso coloca `data-theme` no `<html>` e troca a cor de tudo, inclusive do rodapé.
+- **Em componentes, use sempre `primary`:** `text-primary`, `bg-primary/20`, `border-primary`, `var(--color-primary)`. Assim o mesmo componente serve para qualquer página.
+- Use `dev` e `editor` diretamente **só quando as duas áreas aparecem juntas** (menu do `HeaderCore.vue` e página Home).
+- Não crie `props` de cor para repassar a cor da página, nem duplique um componente só para mudar a cor.
+- Cores das redes sociais ficam em `main.css` (`--brand-linkedin`, `--brand-github`...) e são usadas pelo `BaseButton.vue` com a prop `brand`.
+
 ### Classes de Cores e Superfície Permitidas
 
 - **Desenvolvedor:** `text-dev`, `bg-dev`, `border-dev`, `hover:text-dev`, `group-hover:text-dev`, etc.

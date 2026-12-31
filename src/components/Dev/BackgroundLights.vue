@@ -5,7 +5,7 @@ const props = defineProps({
   // A cor base da luz, recebida do componente pai.
   color: {
     type: String,
-    default: '#4d91ea', // Uma cor padrão azulada
+    default: 'var(--color-primary)',
   },
 })
 

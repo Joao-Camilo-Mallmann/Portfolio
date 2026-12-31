@@ -127,5 +127,17 @@ export default {
       testing: 'Testes & Qualidade',
       aiTools: 'AI & Ferramentas',
     },
+    explanations: {
+      frontend: 'É a parte que você vê e toca: telas, botões, menus e animações.',
+      backend:
+        'É a parte que trabalha escondida: recebe cada pedido da tela, aplica as regras e devolve a resposta.',
+      databases: 'É a memória do sistema: guarda clientes, produtos e pedidos para nada se perder.',
+      testing: 'São programas que usam o sistema antes de você, para achar os erros primeiro.',
+      design: 'São peças visuais que combinam entre si, para todas as telas terem a mesma cara.',
+      devops: 'É o caminho automático que leva o código do meu computador até o site no ar.',
+      core: 'São os idiomas em que escrevo as instruções que o computador segue.',
+      aiTools:
+        'São os programas em que escrevo código e os assistentes de IA que aceleram o trabalho.',
+    },
   },
 }

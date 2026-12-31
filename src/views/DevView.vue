@@ -1,10 +1,9 @@
 <script setup>
-import DevContactFooter from '@/components/Dev/DevContactFooter.vue'
 import DevHeroSection from '@/components/Dev/DevHeroSection.vue'
 import DevProfileCard from '@/components/Dev/DevProfileCard.vue'
 import DevProjectsSection from '@/components/Dev/DevProjectsSection.vue'
 import DevStackSection from '@/components/Dev/DevStackSection.vue'
-import HeaderCore from '@/components/HeaderCore.vue'
+import PageLayout from '@/components/PageLayout.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSeoHead } from '@/composables/useSeoHead'
 
@@ -26,9 +25,7 @@ useSeoHead({
 </script>
 
 <template>
-  <main class="page-transition relative overflow-clip" role="main" :aria-label="t('dev.ariaLabel')">
-    <header-core />
-
+  <page-layout :label="t('dev.ariaLabel')">
     <dev-hero-section :class="CONTAINER" />
 
     <!-- Projetos -->
@@ -45,6 +42,7 @@ useSeoHead({
     <!-- Experiência & Formação -->
     <section
       id="about"
+      v-motion-scroll-visible
       aria-labelledby="about-heading"
       :class="[CONTAINER, 'mb-32 scroll-mt-24 xl:mb-48']"
     >
@@ -52,7 +50,11 @@ useSeoHead({
     </section>
 
     <!-- Stack Tecnológico -->
-    <section aria-labelledby="stack-heading" :class="[CONTAINER, 'mb-32 scroll-mt-24 xl:mb-40']">
+    <section
+      v-motion-scroll-visible
+      aria-labelledby="stack-heading"
+      :class="[CONTAINER, 'mb-32 scroll-mt-24 xl:mb-40']"
+    >
       <dev-stack-section />
     </section>
 
@@ -61,7 +63,5 @@ useSeoHead({
       {{ t('dev.funKonamiHint') }}
       <span class="mt-1 block text-sm">{{ t('dev.funPS') }}</span>
     </p>
-
-    <dev-contact-footer :container-class="CONTAINER" />
-  </main>
+  </page-layout>
 </template>

@@ -23,6 +23,18 @@ export const createApp = ViteSSG(App, { routes, scrollBehavior }, ({ app, router
       },
     },
   })
+  // Com "reduzir movimento" ligado, mostra o conteúdo direto, sem animação de entrada
+  if (isClient && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const showStill = {
+      mounted: (el) => {
+        el.style.removeProperty('opacity')
+        el.style.removeProperty('transform')
+      },
+    }
+    app.directive('motion', showStill)
+    app.directive('motion-scroll-visible', showStill)
+  }
+
   // Aplicar guards de navegação (executado no SSR/SSG e no cliente)
   setupRouterGuards(router)
 

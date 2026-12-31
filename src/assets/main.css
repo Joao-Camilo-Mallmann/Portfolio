@@ -8,6 +8,9 @@
   --color-dev: #4d91ea;
   --color-editor: #eaa64d;
 
+  /* Cor da página atual: azul por padrão; [data-theme='editor'] troca para laranja */
+  --color-primary: var(--color-dev);
+
   /* Theme Colors */
   --color-bg: #121212;
   --color-surface-100: #1e1e1e; /* Cinza neutro suave */
@@ -26,11 +29,36 @@
 }
 
 /* ========================================
+   TEMA DA PÁGINA - definido por useSeoHead({ theme })
+   ======================================== */
+:root[data-theme='editor'] {
+  --color-primary: var(--color-editor);
+}
+
+/* Cores das redes, usadas pelo BaseButton ao passar o mouse */
+:root {
+  --brand-whatsapp: #25d366;
+  --on-brand-whatsapp: var(--color-obsidian);
+  --brand-email: #d33b2c;
+  --brand-linkedin: #0a66c2;
+  --brand-github: #f0f6fc;
+  --on-brand-github: var(--color-obsidian);
+  --brand-youtube: #e60000;
+  --brand-discord: #5865f2;
+}
+
+/* ========================================
    BASE STYLES - Configurações Globais
    ======================================== */
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Foco do teclado sempre visível; componentes podem ajustar a distância */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   body {
@@ -52,5 +80,21 @@
     transition: opacity 0.1s ease-in-out;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Quem pede menos movimento no sistema não vê animações nem rolagem suave.
+   As animações do v-motion são desligadas em main.js. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

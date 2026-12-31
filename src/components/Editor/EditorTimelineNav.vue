@@ -73,7 +73,7 @@ const onScroll = () => {
 }
 
 function goTo(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  document.getElementById(id)?.scrollIntoView({ block: 'start' })
 }
 
 // No mobile a trilha rola na horizontal: mantém o clipe ativo à vista
@@ -81,7 +81,7 @@ watch(activeIndex, (index) => {
   const scroller = trackScroller.value
   const clip = clipRefs.value[index]
   if (!scroller || !clip || scroller.scrollWidth <= scroller.clientWidth) return
-  scroller.scrollTo({ left: clip.offsetLeft - 24, behavior: 'smooth' })
+  scroller.scrollTo({ left: clip.offsetLeft - 24 })
 })
 
 onMounted(() => {
@@ -121,7 +121,7 @@ onUnmounted(() => {
             :key="clip.id"
             :ref="(el) => (clipRefs[index] = el)"
             :href="`#${clip.id}`"
-            class="flex flex-1 items-center justify-center px-3 text-sm font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-editor"
+            class="flex flex-1 items-center justify-center px-3 text-sm font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
             :class="index === activeIndex ? 'text-fg' : 'text-fg-muted hover:text-fg'"
             :aria-current="index === activeIndex ? 'true' : undefined"
             @click.prevent="goTo(clip.id)"
@@ -130,9 +130,9 @@ onUnmounted(() => {
           </a>
 
           <div class="absolute inset-x-0 bottom-0 h-px bg-white/10" aria-hidden="true">
-            <div class="h-full bg-editor" :style="{ width: `${progress * 100}%` }"></div>
+            <div class="h-full bg-primary" :style="{ width: `${progress * 100}%` }"></div>
             <span
-              class="absolute -top-[3px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-editor"
+              class="absolute -top-[3px] h-[7px] w-[7px] -translate-x-1/2 rounded-full bg-primary"
               :style="{ left: `${progress * 100}%` }"
             ></span>
           </div>
@@ -143,7 +143,7 @@ onUnmounted(() => {
         :href="whatsappLink('general')"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-editor px-4 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-editor"
+        class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :aria-label="t('editorTimeline.cta')"
       >
         <i class="pi pi-whatsapp"></i>

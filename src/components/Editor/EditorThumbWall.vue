@@ -1,4 +1,5 @@
 <script setup>
+import EditorSection from '@/components/Editor/EditorSection.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { getFallbackThumbnailUrl, getThumbnailUrl, thumbProjects } from '@/data/editorProjects'
@@ -17,17 +18,13 @@ const handleImageLoad = (event, project) => {
 </script>
 
 <template>
-  <section
-    id="thumbnails"
-    class="mx-auto max-w-6xl scroll-mt-32 border-t border-white/5 px-4 py-24 md:px-6 md:py-32"
-    aria-labelledby="thumbs-heading"
-  >
+  <editor-section id="thumbnails" aria-labelledby="thumbs-heading">
     <header
       v-motion-scroll-visible
       class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
     >
       <div class="max-w-2xl">
-        <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+        <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
           {{ t('editorThumbs.eyebrow') }}
         </p>
         <h2
@@ -35,7 +32,7 @@ const handleImageLoad = (event, project) => {
           class="text-4xl font-black tracking-tight text-fg text-balance md:text-6xl"
         >
           {{ t('editorThumbs.titleStart') }}
-          <span class="text-editor">{{ t('editorThumbs.titleHighlight') }}</span>{{
+          <span class="text-primary">{{ t('editorThumbs.titleHighlight') }}</span>{{
             t('editorThumbs.titleEnd')
           }}
         </h2>
@@ -47,7 +44,7 @@ const handleImageLoad = (event, project) => {
         :href="whatsappLink('thumbnails')"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-fg transition-colors duration-200 hover:border-editor hover:bg-editor hover:text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor md:self-end"
+        class="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-fg transition-colors duration-200 hover:border-primary hover:bg-primary hover:text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:self-end"
       >
         <i class="pi pi-whatsapp"></i>
         {{ t('editorThumbs.cta') }}
@@ -66,12 +63,12 @@ const handleImageLoad = (event, project) => {
         >
           <button
             type="button"
-            class="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor"
+            class="group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             :aria-label="`${t('editorThumbs.watch')}: ${project.title}`"
             @click="emit('play', project)"
           >
             <span
-              class="relative block aspect-video overflow-hidden rounded-lg ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-2 group-hover:ring-editor"
+              class="relative block aspect-video overflow-hidden rounded-lg ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-2 group-hover:ring-primary"
             >
               <img
                 :src="getThumbnailUrl(project)"
@@ -84,7 +81,7 @@ const handleImageLoad = (event, project) => {
             <span
               class="mt-2 flex items-center gap-2 font-mono text-[11px] text-fg-muted tabular-nums"
             >
-              <span class="text-editor">#{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="text-primary">#{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="truncate transition-colors duration-200 group-hover:text-fg">
                 {{ project.title }}
               </span>
@@ -93,7 +90,7 @@ const handleImageLoad = (event, project) => {
         </li>
       </ul>
     </div>
-  </section>
+  </editor-section>
 </template>
 
 <style scoped>

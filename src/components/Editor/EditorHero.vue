@@ -73,7 +73,7 @@ onUnmounted(() => {
         v-motion
         :initial="{ opacity: 0, y: 12 }"
         :enter="{ opacity: 1, y: 0, transition: { duration: 500, ease: [0.16, 1, 0.3, 1] } }"
-        class="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-editor uppercase backdrop-blur-sm"
+        class="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-primary uppercase backdrop-blur-sm"
       >
         <i class="pi pi-video text-xs"></i>
         {{ t('editorHero.badge') }}
@@ -92,7 +92,7 @@ onUnmounted(() => {
       >
         {{ t('editorHero.titleStart') }}
         <span
-          class="text-editor underline decoration-editor/50 decoration-4 underline-offset-[0.12em] md:decoration-[6px]"
+          class="text-primary underline decoration-primary/50 decoration-4 underline-offset-[0.12em] md:decoration-[6px]"
           >{{ t('editorHero.titleHighlight') }}</span>{{ t('editorHero.titleEnd') }}
       </h1>
 
@@ -123,14 +123,14 @@ onUnmounted(() => {
           :href="whatsappLink('general')"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-editor px-8 text-base font-bold text-obsidian shadow-lg shadow-editor/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor md:text-lg"
+          class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-primary px-8 text-base font-bold text-obsidian shadow-lg shadow-primary/25 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:text-lg"
         >
           <i class="pi pi-whatsapp text-lg"></i>
           {{ t('editorHero.ctaPrimary') }}
         </a>
         <button
           type="button"
-          class="inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-full border border-white/15 bg-black/40 px-8 text-base font-semibold text-fg backdrop-blur-sm transition-colors duration-200 hover:border-white/30 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor md:text-lg"
+          class="inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-full border border-white/15 bg-black/40 px-8 text-base font-semibold text-fg backdrop-blur-sm transition-colors duration-200 hover:border-white/30 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:text-lg"
           @click="emit('showreel')"
         >
           <i class="pi pi-play-circle text-lg"></i>
@@ -148,7 +148,7 @@ onUnmounted(() => {
           <span>{{ t('editorHero.format') }}</span>
           <span class="hidden sm:inline">{{ t('editorHero.loudness') }}</span>
         </div>
-        <span class="text-editor">{{ t('editorHero.signature') }}</span>
+        <span class="text-primary">{{ t('editorHero.signature') }}</span>
       </div>
     </div>
   </section>

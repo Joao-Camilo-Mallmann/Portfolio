@@ -1,4 +1,5 @@
 <script setup>
+import EditorSection from '@/components/Editor/EditorSection.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useWhatsApp } from '@/composables/useWhatsApp'
 import { computed, ref } from 'vue'
@@ -68,13 +69,9 @@ const onKeydown = (event, index) => {
 </script>
 
 <template>
-  <section
-    id="servicos"
-    class="mx-auto max-w-6xl scroll-mt-32 border-t border-white/5 px-4 py-24 md:px-6 md:py-32"
-    aria-labelledby="services-heading"
-  >
+  <editor-section id="servicos" aria-labelledby="services-heading">
     <header v-motion-scroll-visible class="mb-14 max-w-3xl">
-      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
         {{ t('editorServices.eyebrow') }}
       </p>
       <h2
@@ -82,7 +79,7 @@ const onKeydown = (event, index) => {
         class="text-4xl font-black tracking-tight text-fg text-balance md:text-6xl"
       >
         {{ t('editorServices.titleStart') }}
-        <span class="text-editor">{{ t('editorServices.titleHighlight') }}</span>{{
+        <span class="text-primary">{{ t('editorServices.titleHighlight') }}</span>{{
           t('editorServices.titleEnd')
         }}
       </h2>
@@ -108,7 +105,7 @@ const onKeydown = (event, index) => {
           :aria-selected="activeKey === item.key"
           aria-controls="service-detail"
           :tabindex="activeKey === item.key ? 0 : -1"
-          class="group grid cursor-pointer grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-editor md:grid-cols-[3.5rem_14rem_minmax(0,1fr)] md:gap-5"
+          class="group grid cursor-pointer grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:grid-cols-[3.5rem_14rem_minmax(0,1fr)] md:gap-5"
           @click="activeKey = item.key"
           @keydown="onKeydown($event, index)"
         >
@@ -118,8 +115,8 @@ const onKeydown = (event, index) => {
               activeKey === item.key
                 ? item.kind === 'audio'
                   ? 'text-cyan-glow'
-                  : 'text-editor'
-                : 'text-fg-muted/60 group-hover:text-fg-muted'
+                  : 'text-primary'
+                : 'text-fg-muted group-hover:text-fg'
             "
           >
             {{ item.track }}
@@ -141,7 +138,7 @@ const onKeydown = (event, index) => {
                 :key="clipIndex"
                 class="absolute inset-y-0 rounded-[3px] transition-colors duration-300"
                 :class="
-                  activeKey === item.key ? 'bg-editor' : 'bg-white/10 group-hover:bg-white/20'
+                  activeKey === item.key ? 'bg-primary' : 'bg-white/10 group-hover:bg-white/20'
                 "
                 :style="{ left: `${start}%`, width: `${width}%` }"
               ></span>
@@ -193,11 +190,11 @@ const onKeydown = (event, index) => {
         <div>
           <p
             class="mb-4 flex items-center gap-3 font-mono text-sm font-bold"
-            :class="active.kind === 'audio' ? 'text-cyan-glow' : 'text-editor'"
+            :class="active.kind === 'audio' ? 'text-cyan-glow' : 'text-primary'"
           >
             <span
               class="flex h-11 w-11 items-center justify-center rounded-full"
-              :class="active.kind === 'audio' ? 'bg-cyan-glow/15' : 'bg-editor/15'"
+              :class="active.kind === 'audio' ? 'bg-cyan-glow/15' : 'bg-primary/15'"
               aria-hidden="true"
             >
               <i :class="`pi ${active.icon} text-lg`"></i>
@@ -214,7 +211,7 @@ const onKeydown = (event, index) => {
             :href="whatsappLink(activeKey)"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-editor px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor"
+            class="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 font-bold text-obsidian transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <i class="pi pi-whatsapp"></i>
             {{ t('editorServices.cta') }}
@@ -233,7 +230,7 @@ const onKeydown = (event, index) => {
             >
               <i
                 class="pi pi-check mt-1.5 text-xs"
-                :class="active.kind === 'audio' ? 'text-cyan-glow' : 'text-editor'"
+                :class="active.kind === 'audio' ? 'text-cyan-glow' : 'text-primary'"
                 aria-hidden="true"
               ></i>
               {{ line }}
@@ -271,12 +268,12 @@ const onKeydown = (event, index) => {
         :href="whatsappLink('monthly')"
         target="_blank"
         rel="noopener noreferrer"
-        class="font-semibold text-editor underline-offset-4 hover:underline"
+        class="font-semibold text-primary underline-offset-4 hover:underline"
       >
         {{ t('editorServices.monthlyCta') }}
       </a>
     </p>
-  </section>
+  </editor-section>
 </template>
 
 <style scoped>

@@ -1,4 +1,5 @@
 <script setup>
+import EditorSection from '@/components/Editor/EditorSection.vue'
 import { useI18n } from '@/composables/useI18n'
 import { computed } from 'vue'
 
@@ -8,13 +9,9 @@ const steps = computed(() => t('editorProcess.steps'))
 </script>
 
 <template>
-  <section
-    id="processo"
-    class="mx-auto max-w-6xl scroll-mt-32 border-t border-white/5 px-4 py-24 md:px-6 md:py-32"
-    aria-labelledby="process-heading"
-  >
+  <editor-section id="processo" aria-labelledby="process-heading">
     <header v-motion-scroll-visible class="mx-auto mb-14 max-w-2xl text-center">
-      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
         {{ t('editorProcess.eyebrow') }}
       </p>
       <h2
@@ -33,7 +30,7 @@ const steps = computed(() => t('editorProcess.steps'))
         class="relative overflow-hidden rounded-2xl border border-white/5 bg-surface-100 p-6 ring-1 ring-inset ring-white/5 md:p-7"
       >
         <span
-          class="pointer-events-none absolute top-4 right-5 font-mono text-5xl font-bold text-editor/20 tabular-nums"
+          class="pointer-events-none absolute top-4 right-5 font-mono text-5xl font-bold text-primary/20 tabular-nums"
           aria-hidden="true"
         >
           {{ String(index + 1).padStart(2, '0') }}
@@ -42,5 +39,5 @@ const steps = computed(() => t('editorProcess.steps'))
         <p class="relative leading-relaxed text-fg-muted text-pretty">{{ step.description }}</p>
       </li>
     </ol>
-  </section>
+  </editor-section>
 </template>

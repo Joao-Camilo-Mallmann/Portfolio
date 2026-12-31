@@ -1,4 +1,5 @@
 <script setup>
+import EditorSection from '@/components/Editor/EditorSection.vue'
 import { imageSrcset } from '@/data/responsiveImages'
 import { channelOrder, channels } from '@/data/editorProjects'
 import { useI18n } from '@/composables/useI18n'
@@ -12,11 +13,7 @@ const clientChannels = channelOrder
 </script>
 
 <template>
-  <section
-    id="sobre"
-    class="mx-auto max-w-6xl scroll-mt-32 border-t border-white/5 px-4 py-24 md:px-6 md:py-32"
-    aria-labelledby="about-heading"
-  >
+  <editor-section id="sobre" aria-labelledby="about-heading">
     <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
       <!-- Foto em moldura de monitor de referência -->
       <figure v-motion-scroll-visible class="relative mx-auto w-full max-w-md lg:mx-0">
@@ -41,7 +38,7 @@ const clientChannels = channelOrder
             aria-hidden="true"
           ></div>
           <span
-            class="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 font-mono text-xs text-editor backdrop-blur-sm"
+            class="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 font-mono text-xs text-primary backdrop-blur-sm"
             aria-hidden="true"
           >
             A001_C004
@@ -51,7 +48,7 @@ const clientChannels = channelOrder
 
       <div>
         <header v-motion-scroll-visible class="mb-8">
-          <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+          <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
             {{ t('editorAbout.eyebrow') }}
           </p>
           <h2
@@ -93,5 +90,5 @@ const clientChannels = channelOrder
         </dl>
       </div>
     </div>
-  </section>
+  </editor-section>
 </template>

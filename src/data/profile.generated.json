@@ -24,17 +24,16 @@
       "summary": "Apaixonado por arquitetura de software e qualidade de código. Transformo requisitos complexos em sistemas robustos, escaláveis e de fácil manutenção.",
       "jobTitle": "Desenvolvedor Full Stack",
       "jobCompany": "Liquid Soluções em TI",
-      "jobPeriod": "2022 - Atual",
+      "jobPeriod": "Janeiro de 2022 – Presente",
       "jobTasks": [
-        "Liderou a definição da arquitetura frontend com Vue.js 3, TypeScript em modo estrito e componentização atômica, reduzindo bugs de runtime em aproximadamente 40% e diminuindo o tempo de onboarding de novos desenvolvedores.",
-        "Projetou pipeline de dados com WebSockets e Web Workers para um dashboard de monitoramento em tempo real de centenas de agentes de campo, entregando latência próxima de zero sem degradação de performance no navegador dos operadores.",
-        "Entregou módulos de backend para um sistema multiempresa em Laravel e PHP 8, aplicando Clean Architecture com casos de uso, DTOs e repositórios.",
-        "Protegeu a integridade dos dados e as regras de negócio com MySQL, Eloquent ORM, migrations e transações, cobertas por testes automatizados de feature, unidade e integração.",
-        "Atuou na modernização de um monólito PHP, planejando e executando a migração modular para Node.js e TypeScript, destravando entregas de funcionalidades que estavam represadas havia mais de um ano.",
-        "Estruturou pipeline de CI/CD no GitLab com Cypress para testes end-to-end e Vitest para testes unitários, acelerando o ciclo de feedback das entregas em aproximadamente 50% e reduzindo o tempo de deploy de horas para minutos.",
-        "Desenvolveu e manteve APIs REST com PHP / Laravel e Node.js, documentando contratos com OpenAPI/Swagger para facilitar o consumo pelos clientes Vue.js e React.",
-        "Utilizou IA no desenvolvimento para geração de documentação técnica (JSDoc e Swagger) e padronização de entregas, reduzindo o tempo gasto com tarefas manuais e mantendo a qualidade do código.",
-        "Colaborou em cerimônias de Scrum com product owners e stakeholders, participando do refinamento de backlog e de estimativas com Planning Poker."
+        "Reduziu bugs de runtime em aproximadamente 40% e encurtou o onboarding de novos desenvolvedores, atuando na definição e implementação da arquitetura frontend com Vue.js 3, TypeScript estrito e componentização atômica.",
+        "Entregou monitoramento em tempo real de centenas de agentes de campo no Sistema de Mobilidade Urbana (SMU), sem recarregar a página nem degradar o navegador, com Vue 3, TypeScript, WebSockets (Pusher), Web Workers, Pinia, Google Maps e heatmaps em Deck.gl.",
+        "Entregou módulos de backend para um sistema multiempresa (categorias, agrupamentos, regiões e filiais) em Laravel e PHP 8, aplicando Clean Architecture com Domain, Application, Infra, Use Cases, DTOs e Repositories.",
+        "Protegeu a integridade dos dados e as regras de negócio com MySQL, SQL, Eloquent ORM, migrations, transações, factories e testes automatizados de feature, unidade e integração.",
+        "Destravou entregas represadas havia mais de um ano, planejando e executando a migração modular de um monólito PHP para Node.js e TypeScript.",
+        "Reduziu o deploy de horas para minutos e acelerou o feedback das entregas em aproximadamente 50%, estruturando CI/CD no GitLab com Cypress e Vitest.",
+        "Facilitou o consumo de APIs por clientes Vue.js e React, desenvolvendo serviços REST em PHP/Laravel e Node.js com contratos OpenAPI/Swagger.",
+        "Reduziu tarefas manuais de documentação e padronizou entregas, usando Claude Code para gerar JSDoc e Swagger."
       ],
       "courses": [
         {
@@ -59,17 +58,16 @@
       "summary": "Passionate about software architecture and code quality. I transform complex requirements into robust, scalable and easily maintainable systems.",
       "jobTitle": "Full Stack Developer",
       "jobCompany": "Liquid Soluções em TI",
-      "jobPeriod": "2022 - Present",
+      "jobPeriod": "January 2022 – Present",
       "jobTasks": [
-        "Led frontend architecture definition with Vue.js 3, strict-mode TypeScript, and atomic componentization, reducing runtime bugs by approximately 40% and shortening onboarding time for new developers.",
-        "Designed real-time data pipeline with WebSockets and Web Workers for a monitoring dashboard tracking hundreds of field agents, delivering near-zero latency without browser performance degradation.",
-        "Delivered backend modules for a multi-company system in Laravel and PHP 8, applying Clean Architecture with use cases, DTOs, and repositories.",
-        "Protected data integrity and business rules with MySQL, Eloquent ORM, migrations, and transactions, covered by automated feature, unit, and integration tests.",
-        "Modernized PHP monolith by planning and executing modular migration to Node.js and TypeScript, unblocking feature delivery stalled for over a year.",
-        "Structured CI/CD pipeline in GitLab with Cypress for end-to-end testing and Vitest for unit testing, speeding up delivery feedback loops by ~50% and cutting deploy time from hours to minutes.",
-        "Developed and maintained REST APIs with PHP / Laravel and Node.js, documenting contracts with OpenAPI/Swagger to streamline consumption by Vue.js and React clients.",
-        "Leveraged AI in development workflow to generate technical documentation (JSDoc and Swagger) and standardize deliverables, reducing manual task overhead while ensuring code quality.",
-        "Collaborated in Scrum ceremonies with product owners and stakeholders, participating in backlog refinement and Planning Poker estimations."
+        "Reduced runtime bugs by approximately 40% and shortened developer onboarding by contributing to the definition and implementation of a frontend architecture with Vue.js 3, strict TypeScript, and atomic components.",
+        "Delivered real-time monitoring of hundreds of field agents in the Urban Mobility System (SMU), without page reloads or browser degradation, using Vue 3, TypeScript, WebSockets (Pusher), Web Workers, Pinia, Google Maps, and Deck.gl heatmaps.",
+        "Delivered backend modules for a multi-company system (categories, groups, regions, and branches) in Laravel and PHP 8, applying Clean Architecture with Domain, Application, Infra, Use Cases, DTOs, and Repositories.",
+        "Protected data integrity and business rules with MySQL, SQL, Eloquent ORM, migrations, transactions, factories, and automated feature, unit, and integration tests.",
+        "Unblocked feature delivery stalled for over a year by planning and executing a modular migration from a PHP monolith to Node.js and TypeScript.",
+        "Cut deployment from hours to minutes and sped up delivery feedback by approximately 50% by building CI/CD in GitLab with Cypress and Vitest.",
+        "Simplified API consumption for Vue.js and React clients by building REST services in PHP/Laravel and Node.js with OpenAPI/Swagger contracts.",
+        "Reduced manual documentation work and standardized deliverables by using Claude Code to generate JSDoc and Swagger."
       ],
       "courses": [
         {

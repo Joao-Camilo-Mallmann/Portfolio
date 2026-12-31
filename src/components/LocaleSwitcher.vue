@@ -32,6 +32,7 @@ const currentLocale = computed(() => localeOptions.find((o) => isActiveLocale(o.
 
 const localeMenuOpen = ref(false)
 const localeMenuRef = ref(null)
+const localeTrigger = ref(null)
 
 function selectLocale(code) {
   localeMenuOpen.value = false
@@ -45,7 +46,9 @@ function handleOutsideClick(event) {
 }
 
 function handleKeydown(event) {
-  if (event.key === 'Escape') localeMenuOpen.value = false
+  if (event.key !== 'Escape' || !localeMenuOpen.value) return
+  localeMenuOpen.value = false
+  localeTrigger.value?.focus()
 }
 
 onMounted(() => {
@@ -62,9 +65,9 @@ onUnmounted(() => {
 <template>
   <div ref="localeMenuRef" class="relative">
     <button
+      ref="localeTrigger"
       type="button"
       class="locale-trigger"
-      aria-haspopup="listbox"
       :aria-expanded="localeMenuOpen"
       :aria-label="isPt ? `Idioma: ${currentLocale.name}` : `Language: ${currentLocale.name}`"
       :title="currentLocale.name"
@@ -84,14 +87,14 @@ onUnmounted(() => {
       leave-active-class="transition duration-100 ease-in"
       leave-to-class="opacity-0 -translate-y-1"
     >
-      <ul v-show="localeMenuOpen" role="listbox" class="locale-menu">
+      <ul v-show="localeMenuOpen" class="locale-menu">
         <li v-for="option in localeOptions" :key="option.code">
           <button
             type="button"
-            role="option"
+            :lang="option.code"
             class="locale-item"
             :class="{ 'is-active': isActiveLocale(option.code) }"
-            :aria-selected="isActiveLocale(option.code)"
+            :aria-current="isActiveLocale(option.code) ? 'true' : undefined"
             @click="selectLocale(option.code)"
           >
             <img :src="option.flag" alt="" class="locale-flag" />

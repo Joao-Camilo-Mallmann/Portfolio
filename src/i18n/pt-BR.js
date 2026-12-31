@@ -36,6 +36,13 @@ export default {
     twitterDescription: 'Desenvolvedor Frontend e Editor de Vídeo profissional.',
   },
 
+  a11y: {
+    skip: 'Pular para o conteúdo',
+    newTab: 'abre em nova aba',
+    mainNav: 'Navegação principal',
+    closeMenu: 'Fechar menu de navegação',
+  },
+
   header: {
     menu: 'Abrir menu de navegação',
     home: 'Home',

@@ -127,5 +127,17 @@ export default {
       testing: 'Testing & Quality',
       aiTools: 'AI & Tools',
     },
+    explanations: {
+      frontend: 'The part you see and touch: screens, buttons, menus, and animations.',
+      backend:
+        'The part that works behind the scenes: it takes each request from the screen, applies the rules, and sends back the answer.',
+      databases:
+        'The memory of the system: it stores customers, products, and orders so nothing gets lost.',
+      testing: 'Programs that use the system before you do, to find the errors first.',
+      design: 'Visual pieces that match each other, so every screen has the same look.',
+      devops: 'The automatic path that takes the code from my computer to the live site.',
+      core: 'The languages I use to write the instructions a computer follows.',
+      aiTools: 'The programs I write code in and the AI assistants that speed up the work.',
+    },
   },
 }

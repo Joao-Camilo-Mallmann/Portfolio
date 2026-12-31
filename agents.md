@@ -14,6 +14,12 @@ Este documento é o índice central das regras e convenções do projeto. Cada s
 | 6   | Scroll e Animações (Vue Motion)             | [docs/scroll-e-animacoes.md](docs/scroll-e-animacoes.md)           |
 | 7   | Polimento de Interface (UI/UX)              | [docs/polimento-ui.md](docs/polimento-ui.md)                       |
 
+## Prioridade Máxima: Reaproveitar
+
+- **Reaproveite componentes antes de criar novos.** Nunca duplique código. Veja a tabela em [docs/estrutura-e-componentes.md](docs/estrutura-e-componentes.md).
+- **Cabeçalho (`HeaderCore.vue`) e rodapé (`FooterContact.vue`) são os mesmos em todas as páginas.**
+- **Use sempre a cor primária da página** (`text-primary`, `bg-primary`...), nunca uma cor fixa. Veja [docs/estilizacao.md](docs/estilizacao.md).
+
 ## Dados Sincronizados (Perfil Dev)
 
 - Os dados públicos de perfil, experiência Dev, projetos, certificações e links de contato da área Dev/Contato vêm de `src/data/profile.generated.json` (gerado automaticamente a partir da fonte única de perfil).

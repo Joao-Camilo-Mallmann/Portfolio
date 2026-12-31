@@ -21,7 +21,7 @@ const { t, localizedPath } = useI18n()
     aria-labelledby="portfolio-heading"
   >
     <header v-motion-scroll-visible class="mb-12 max-w-3xl">
-      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-editor uppercase">
+      <p class="mb-4 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
         {{ t('editorFilmstrip.eyebrow') }}
       </p>
       <h2
@@ -29,7 +29,7 @@ const { t, localizedPath } = useI18n()
         class="text-4xl font-black tracking-tight text-fg text-balance md:text-6xl"
       >
         {{ t('editorFilmstrip.titleStart') }}
-        <span class="text-editor">{{ t('editorFilmstrip.titleHighlight') }}</span>{{
+        <span class="text-primary">{{ t('editorFilmstrip.titleHighlight') }}</span>{{
           t('editorFilmstrip.titleEnd')
         }}
       </h2>
@@ -54,7 +54,7 @@ const { t, localizedPath } = useI18n()
     <div class="mt-10">
       <router-link
         :to="localizedPath('/editor/projetos')"
-        class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/15 px-6 font-semibold text-fg transition-colors duration-200 hover:border-editor/50 hover:text-editor focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-editor"
+        class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/15 px-6 font-semibold text-fg transition-colors duration-200 hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         {{ t('editorFilmstrip.seeAll') }}
         <i class="pi pi-arrow-right text-sm"></i>

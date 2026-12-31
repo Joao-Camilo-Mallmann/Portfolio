@@ -21,6 +21,9 @@ const isShort = computed(() => props.video?.format === 'short')
 const closeButton = ref(null)
 let lastFocused = null
 
+// A janela fica fora do #app, então o resto da página pode ser desativado
+const setPageInert = (inert) => document.getElementById('app')?.toggleAttribute('inert', inert)
+
 const handleKeyDown = (event) => {
   if (event.key === 'Escape') emit('close')
 }
@@ -32,11 +35,13 @@ watch(
     if (video) {
       lastFocused = document.activeElement
       document.body.style.overflow = 'hidden'
+      setPageInert(true)
       window.addEventListener('keydown', handleKeyDown)
       await nextTick()
       closeButton.value?.focus()
     } else {
       document.body.style.overflow = ''
+      setPageInert(false)
       window.removeEventListener('keydown', handleKeyDown)
       lastFocused?.focus?.()
     }
@@ -46,6 +51,7 @@ watch(
 onUnmounted(() => {
   if (typeof document === 'undefined') return
   document.body.style.overflow = ''
+  setPageInert(false)
   window.removeEventListener('keydown', handleKeyDown)
 })
 </script>
@@ -70,7 +76,7 @@ onUnmounted(() => {
             class="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5 font-mono text-xs tracking-wide text-fg-muted"
           >
             <span class="flex min-w-0 items-center gap-2">
-              <span class="h-2 w-2 shrink-0 rounded-full bg-editor"></span>
+              <span class="h-2 w-2 shrink-0 rounded-full bg-primary"></span>
               <span class="truncate text-sm font-semibold text-fg font-sans">{{
                 video.title
               }}</span>
@@ -78,7 +84,7 @@ onUnmounted(() => {
             <button
               ref="closeButton"
               type="button"
-              class="flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors duration-200 hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-editor"
+              class="flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-full text-fg-muted transition-colors duration-200 hover:bg-white/5 hover:text-fg focus-visible:outline-2 focus-visible:outline-primary"
               :aria-label="t('editorPlayer.close')"
               @click="emit('close')"
             >
@@ -121,7 +127,7 @@ onUnmounted(() => {
               :href="whatsappLink('reference', `https://youtu.be/${video.youtubeId}`)"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-editor px-5 py-2.5 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90"
+              class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-obsidian transition-opacity duration-200 hover:opacity-90"
             >
               <i class="pi pi-whatsapp"></i>
               {{ t('editorPlayer.wantOneLikeThis') }}

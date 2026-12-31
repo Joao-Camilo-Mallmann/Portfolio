@@ -10,8 +10,7 @@ import EditorServiceLayers from '@/components/Editor/EditorServiceLayers.vue'
 import EditorThumbWall from '@/components/Editor/EditorThumbWall.vue'
 import EditorTimelineNav from '@/components/Editor/EditorTimelineNav.vue'
 import VideoPlayerModal from '@/components/Editor/VideoPlayerModal.vue'
-import FooterContact from '@/components/FooterContact.vue'
-import HeaderCore from '@/components/HeaderCore.vue'
+import PageLayout from '@/components/PageLayout.vue'
 import { useI18n } from '@/composables/useI18n'
 import { useSeoHead } from '@/composables/useSeoHead'
 import { featuredProjects } from '@/data/editorProjects'
@@ -21,6 +20,7 @@ const { t } = useI18n()
 
 useSeoHead({
   path: 'editor',
+  theme: 'editor',
   title: () => t('editor.seoTitle'),
   description: () => t('editor.seoDescription'),
   keywords: () => t('editor.seoKeywords'),
@@ -50,13 +50,7 @@ const openPlayer = (project) => {
 </script>
 
 <template>
-  <main
-    class="page-transition relative min-h-screen overflow-x-clip"
-    role="main"
-    :aria-label="t('editor.ariaLabel')"
-  >
-    <header-core />
-
+  <page-layout :label="t('editor.ariaLabel')" whatsapp>
     <editor-hero @showreel="featuredProjects[0] && openPlayer(featuredProjects[0])" />
     <editor-timeline-nav :clips="timelineClips" />
 
@@ -69,8 +63,6 @@ const openPlayer = (project) => {
     <editor-faq />
     <editor-final-cta />
 
-    <footer-contact variant="editor" :cta-text="t('footer.ctaDefault')" />
-
     <video-player-modal :video="activeVideo" @close="activeVideo = null" />
-  </main>
+  </page-layout>
 </template>

@@ -15,6 +15,7 @@ const SOCIAL_LINKS = [
  * Composable unificado para configuração de SEO On-page, Hreflang, Canonicals e Schema.org (JSON-LD)
  * @param {object} options
  * @param {string} options.path - Caminho relativo sem barra (ex: '' para home, 'dev', 'editor')
+ * @param {'dev'|'editor'} [options.theme] - Define a cor primária da página (padrão: 'dev')
  * @param {Function|Ref<string>} options.title
  * @param {Function|Ref<string>} options.description
  * @param {Function|Ref<string>} [options.keywords]
@@ -135,6 +136,7 @@ export function useSeoHead(options) {
     title: resolvedTitle,
     htmlAttrs: {
       lang: htmlLang,
+      'data-theme': options.theme || 'dev',
     },
     meta: [
       {
