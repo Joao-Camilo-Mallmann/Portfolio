@@ -39,9 +39,6 @@
 .pi-bars:before {
     content: "\e929";
 }
-.pi-bolt:before {
-    content: "\e930";
-}
 .pi-briefcase:before {
     content: "\e935";
 }
@@ -93,9 +90,6 @@
 .pi-github:before {
     content: "\e99d";
 }
-.pi-globe:before {
-    content: "\e99e";
-}
 .pi-graduation-cap:before {
     content: "\e9a0";
 }
@@ -104,9 +98,6 @@
 }
 .pi-image:before {
     content: "\e9b7";
-}
-.pi-info-circle:before {
-    content: "\e9bc";
 }
 .pi-language:before {
     content: "\e9c1";
@@ -135,17 +126,11 @@
 .pi-sparkles:before {
     content: "\ea21";
 }
-.pi-star-fill:before {
-    content: "\ea26";
-}
 .pi-times:before {
     content: "\ea46";
 }
 .pi-user:before {
     content: "\ea54";
-}
-.pi-user-edit:before {
-    content: "\ea51";
 }
 .pi-users:before {
     content: "\ea55";

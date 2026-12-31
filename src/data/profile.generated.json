@@ -98,8 +98,8 @@
         "en": "Vimasi Panel screenshot"
       },
       "description": {
-        "pt-BR": "SPA em React, JavaScript, Vite e Tailwind CSS v4 com motor de busca dimensional e tolerância para catálogo de +6.000 peças em 20 categorias. Automação em Python para extração de catálogos em PDF e persistência no Supabase (PostgreSQL, RLS).",
-        "en": "High-performance SPA built with React, JavaScript, Vite, and Tailwind CSS v4 featuring a dimensional search engine with tolerance matching for 6,000+ parts across 20 categories. Includes Python scripts for automated PDF parsing and persistence in Supabase (PostgreSQL, RLS)."
+        "pt-BR": "O estoque da Vimasi Vedações era controlado em PDF e papel. O painel reúne mais de 6.000 peças em 20 categorias e encontra as equivalentes pela medida, com tolerância. A interface é em React, os dados ficam no Supabase (PostgreSQL com RLS) e scripts em Python importam os catálogos em PDF.",
+        "en": "Vimasi Vedações used to track its stock in PDF files and on paper. The panel brings together more than 6,000 parts in 20 categories and finds equivalent ones by measurement, with tolerance matching. The interface is in React, the data lives in Supabase (PostgreSQL with RLS) and Python scripts import the PDF catalogs."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -158,8 +158,8 @@
         "en": "SMU screenshot"
       },
       "description": {
-        "pt-BR": "Painel ao vivo de missão crítica para monitoramento de frotas e agentes via WebSockets (Pusher). Mapa operacional otimizado para alto volume de pontos com Google Maps, clustering e heatmaps com Deck.gl em Vue 3, TypeScript, Vuetify e Pinia.",
-        "en": "Mission-critical live panel for fleet and field agent monitoring via WebSockets (Pusher). Operational map optimized for high volume of points combining Google Maps, clustering, and Deck.gl heatmaps with Vue 3, TypeScript, Vuetify, and Pinia."
+        "pt-BR": "Quem coordena equipes na rua precisa saber onde cada uma está. O painel mostra frotas e agentes ao vivo no mapa, com posições recebidas por WebSockets e Deck.gl para agrupar muitos pontos sem travar.",
+        "en": "Coordinating teams in the field means knowing where each one is. The panel shows fleets and agents live on a map, with positions received over WebSockets and Deck.gl grouping many points without slowing down."
       },
       "statusType": "private",
       "devStatusType": "active",
@@ -205,8 +205,8 @@
         "en": "Vimasi Vedações website screenshot"
       },
       "description": {
-        "pt-BR": "Site institucional de alta performance com Nuxt. Implementação de estratégias avançadas de SEO Técnico e SSG (Static Site Generation), resultando em Core Web Vitals otimizados e alta taxa de conversão.",
-        "en": "High-performance institutional site with Nuxt. Implementation of advanced Technical SEO and SSG (Static Site Generation) strategies, resulting in optimized Core Web Vitals and high conversion rates."
+        "pt-BR": "Site da Vimasi Vedações, feito para que novos clientes encontrem a empresa no Google e peçam um orçamento. As páginas são geradas prontas com Nuxt (SSG), o que acelera o carregamento e ajuda no SEO.",
+        "en": "Website for Vimasi Vedações, built so new customers can find the company on Google and request a quote. Pages are pre-generated with Nuxt (SSG), which speeds up loading and helps SEO."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -224,10 +224,6 @@
         {
           "label": "Vue.js",
           "color": "#42b883"
-        },
-        {
-          "label": "SEO Técnico",
-          "color": "#f59e0b"
         },
         {
           "label": "JavaScript",
@@ -261,8 +257,8 @@
         "en": "Better Rich Presence screenshot"
       },
       "description": {
-        "pt-BR": "Aplicação desktop leve desenvolvida em Rust e Tauri com integração direta com Discord RPC/IPC para automação de status de 286 aplicativos. Interface em React e TypeScript para detecção automática, personalização e pré-visualização em tempo real.",
-        "en": "Lightweight desktop application built with Rust and Tauri with direct Discord RPC/IPC integration covering 286 applications. Features a React & TypeScript interface for automatic detection, live preview, and low background resource consumption."
+        "pt-BR": "O Discord mostra o jogo aberto, mas os outros programas pedem configuração manual. O aplicativo detecta a janela ativa e atualiza o status sozinho, com 286 programas mapeados. O núcleo é em Rust com Tauri, a interface em React e TypeScript, e a conexão usa o Discord RPC/IPC.",
+        "en": "Discord shows the game you are playing, but other programs need manual setup. The app detects the active window and updates your status on its own, with 286 programs mapped. The core is in Rust with Tauri, the interface in React and TypeScript, and the connection uses Discord RPC/IPC."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -323,12 +319,12 @@
       },
       "image": "/img/land-claims.webp",
       "imageAlt": {
-        "pt-BR": "Antes e depois no Minecraft: a casa sem nenhuma marca e a mesma casa com a borda do terreno no chão",
-        "en": "Before and after in Minecraft: a house with no markings, then the same house with its land border on the ground"
+        "pt-BR": "Vila no Minecraft com quatro casas, cada terreno cercado por uma borda de cor e padrão diferentes",
+        "en": "Minecraft village with four houses, each plot surrounded by a border with its own color and pattern"
       },
       "description": {
-        "pt-BR": "Plugin para servidores de Minecraft que resolve um problema real de usabilidade: saber onde cada terreno começa, onde termina e de quem é. Redesenho de um plugin existente, com bordas no chão, um padrão para cada tipo de dono (funciona para daltônicos) e prévia antes de criar. Feito para o servidor do DATI, o diretório acadêmico de TI da Univates.",
-        "en": "Plugin for Minecraft servers that solves a real usability problem: knowing where each plot of land starts, where it ends and who owns it. A redesign of an existing plugin, with borders on the ground, a pattern for each type of owner (works for colorblind players) and a preview before claiming. Made for the server of DATI, the IT students' association at Univates."
+        "pt-BR": "No servidor de Minecraft, é difícil saber onde um terreno começa, onde termina e de quem é. O plugin desenha as bordas no chão, com padrões que funcionam para daltônicos, e mostra uma prévia antes de criar. É o redesenho de um plugin existente, em Rust e WebAssembly, feito para o servidor do DATI, o diretório acadêmico de TI da Univates.",
+        "en": "On a Minecraft server, it is hard to tell where a plot of land starts, where it ends and who owns it. The plugin draws the borders on the ground, with patterns that work for colorblind players, and shows a preview before claiming. It is a redesign of an existing plugin, in Rust and WebAssembly, made for the server of DATI, the IT students' association at Univates."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -346,10 +342,6 @@
         {
           "label": "WebAssembly",
           "color": "#9d8cff"
-        },
-        {
-          "label": "UX",
-          "color": "#ec4899"
         },
         {
           "label": "Minecraft",
@@ -389,8 +381,8 @@
         "en": "Industrial Dashboard icon"
       },
       "description": {
-        "pt-BR": "Solução full stack para monitoramento em tempo real de máquina industrial com simulação assíncrona, painéis React e API REST NodeJS robusta. Inclui SQLite embutido e Tailwind CSS v4.",
-        "en": "Full stack solution for real-time monitoring of industrial machines featuring asynchronous simulation, React panels and robust NodeJS REST API. Includes embedded SQLite and Tailwind CSS v4."
+        "pt-BR": "Quem opera uma máquina precisa notar problemas enquanto ela roda. O painel acompanha temperatura, rotação e eficiência em tempo real, com dados simulados. Usa React na interface e uma API REST em Node.js com SQLite.",
+        "en": "Machine operators need to notice problems while the machine is running. The dashboard follows temperature, speed and efficiency in real time, using simulated data. It uses React for the interface and a Node.js REST API with SQLite."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -445,8 +437,8 @@
         "en": "Travel Mate screenshot"
       },
       "description": {
-        "pt-BR": "Solução Full Stack escalável com arquitetura monolítica modular em Node.js. API RESTful documentada, integração com banco de dados SQLite otimizado e pipeline de deploy automatizado na Railway.",
-        "en": "Scalable Full Stack solution with modular monolithic architecture in Node.js. Documented RESTful API, integration with optimized SQLite database and automated deployment pipeline on Railway."
+        "pt-BR": "Reúne destinos, pacotes com preços e avaliações em um só lugar, para facilitar a escolha da viagem. O site consome uma API REST em Node.js e Express, com dados em SQLite e deploy automático na Railway.",
+        "en": "Brings destinations, packages with prices and reviews together in one place, to make choosing a trip easier. The site uses a REST API in Node.js and Express, with data in SQLite and automatic deployment on Railway."
       },
       "statusType": "public",
       "devStatusType": "completed",
@@ -494,14 +486,14 @@
         "pt-BR": "Portfolio Pessoal (Esse Site)",
         "en": "Personal Portfolio (This Site)"
       },
-      "image": null,
+      "image": "/img/portfolio.webp",
       "imageAlt": {
-        "pt-BR": "Ícone do portfólio pessoal",
-        "en": "Personal portfolio icon"
+        "pt-BR": "Página inicial deste portfólio, com os lados de desenvolvedor e de editor de vídeo",
+        "en": "Home page of this portfolio, with the developer and video editor sides"
       },
       "description": {
-        "pt-BR": "Vitrine tecnológica desenvolvida com foco em DX e performance. Utiliza Vue 3 Composition API, Tailwind v4 e automação de CI/CD. Implementação de práticas de acessibilidade (a11y) e SEO semântico.",
-        "en": "Technology showcase developed with focus on DX and performance. Uses Vue 3 Composition API, Tailwind v4 and CI/CD automation. Implementation of accessibility (a11y) and semantic SEO practices."
+        "pt-BR": "Reúne meus projetos, minha experiência e minhas edições de vídeo em um só lugar, em português e inglês. É feito em Vue 3 e Tailwind v4, com páginas pré-geradas e publicação automática pelo GitHub Actions.",
+        "en": "Brings my projects, experience and video editing work together in one place, in Portuguese and English. Built with Vue 3 and Tailwind v4, with pre-generated pages and automatic publishing through GitHub Actions."
       },
       "statusType": "public",
       "devStatusType": "active",

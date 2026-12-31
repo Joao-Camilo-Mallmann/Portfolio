@@ -55,7 +55,7 @@ useSeoHead({
       id="projects"
       v-motion-scroll-visible
       aria-labelledby="projects-heading"
-      class="max-w-7xl mx-auto px-4 mb-32"
+      class="max-w-7xl 2xl:max-w-400 min-[137.5rem]:max-w-480 mx-auto px-4 mb-32"
       :delay="100"
     >
       <dev-projects-section />
