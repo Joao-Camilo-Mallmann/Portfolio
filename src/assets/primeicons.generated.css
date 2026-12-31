@@ -39,29 +39,17 @@
 .pi-bars:before {
     content: "\e929";
 }
-.pi-briefcase:before {
-    content: "\e935";
-}
 .pi-check:before {
     content: "\e94f";
 }
-.pi-check-circle:before {
-    content: "\e94d";
-}
 .pi-chevron-down:before {
     content: "\e954";
-}
-.pi-cloud:before {
-    content: "\e95f";
 }
 .pi-code:before {
     content: "\e961";
 }
 .pi-copy:before {
     content: "\e968";
-}
-.pi-database:before {
-    content: "\e96b";
 }
 .pi-desktop:before {
     content: "\e96d";
@@ -81,6 +69,9 @@
 .pi-file:before {
     content: "\e991";
 }
+.pi-file-edit:before {
+    content: "\e989";
+}
 .pi-filter-slash:before {
     content: "\e993";
 }
@@ -89,9 +80,6 @@
 }
 .pi-github:before {
     content: "\e99d";
-}
-.pi-graduation-cap:before {
-    content: "\e9a0";
 }
 .pi-home:before {
     content: "\e9b3";
@@ -108,11 +96,11 @@
 .pi-lock:before {
     content: "\e9ca";
 }
+.pi-map:before {
+    content: "\e9cc";
+}
 .pi-mobile:before {
     content: "\e9d5";
-}
-.pi-palette:before {
-    content: "\e9db";
 }
 .pi-play:before {
     content: "\e9e9";
@@ -120,23 +108,14 @@
 .pi-play-circle:before {
     content: "\e9e8";
 }
-.pi-server:before {
-    content: "\e9ff";
-}
 .pi-sparkles:before {
     content: "\ea21";
 }
 .pi-times:before {
     content: "\ea46";
 }
-.pi-user:before {
-    content: "\ea54";
-}
 .pi-users:before {
     content: "\ea55";
-}
-.pi-verified:before {
-    content: "\ea57";
 }
 .pi-video:before {
     content: "\ea58";

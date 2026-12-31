@@ -9,48 +9,42 @@ const formatDate = (date) => date.replace('-', '.')
 </script>
 
 <template>
-  <div id="certifications">
-    <h3 class="text-lg font-semibold flex items-center gap-3 text-dev mb-5">
-      <i class="pi pi-verified text-dev"></i>
-      {{ t('devCerts.title') }}
-    </h3>
+  <div id="certifications" class="grid scroll-mt-28 gap-x-8 gap-y-8 lg:grid-cols-12">
+    <h3 class="text-lg font-semibold text-dev lg:col-span-4">{{ t('devCerts.title') }}</h3>
 
-    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <ul class="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:col-span-8">
       <li v-for="cert in vendorCertifications" :key="cert.id">
         <a
           :href="cert.url"
           target="_blank"
           rel="noopener noreferrer"
           :aria-label="`${cert.title}, ${cert.issuer}. ${t('devCerts.verify')}`"
-          class="group h-full flex items-center gap-4 rounded-xl border border-border ring-1 ring-inset ring-white/5 p-4 transition-colors duration-200 hover:border-dev/50 hover:bg-dev/5 focus-visible:outline-2 focus-visible:outline-dev focus-visible:outline-offset-2"
+          class="group flex items-start gap-5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-dev"
         >
           <img
             :src="cert.badge"
             :alt="`${cert.title} badge`"
-            width="48"
-            height="48"
+            width="80"
+            height="80"
             loading="lazy"
             decoding="async"
-            class="w-12 h-12 shrink-0 object-contain"
+            class="h-20 w-20 shrink-0 object-contain"
           />
-
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-3 text-xs mb-1">
-              <span class="font-medium text-dev">{{ cert.issuer }}</span>
-              <span class="font-mono tabular-nums text-fg-muted">{{ formatDate(cert.date) }}</span>
-            </div>
-
-            <h4 class="text-fg font-medium text-sm leading-snug text-balance">
-              {{ cert.title }}
-            </h4>
-
+          <span class="min-w-0">
             <span
-              class="mt-1.5 inline-flex items-center gap-1.5 text-xs text-fg-muted group-hover:text-dev transition-colors duration-200"
+              class="block text-xl leading-snug font-semibold text-balance text-fg transition-colors duration-200 group-hover:text-dev"
             >
-              <i class="pi pi-external-link text-[10px]"></i>
+              {{ cert.title }}
+            </span>
+            <span class="mt-1 flex gap-3 text-base text-fg-muted">
+              <span>{{ cert.issuer }}</span>
+              <span class="tabular-nums">{{ formatDate(cert.date) }}</span>
+            </span>
+            <span class="mt-2 inline-flex items-center gap-2 text-base text-dev">
+              <i class="pi pi-external-link text-sm" aria-hidden="true"></i>
               {{ t('devCerts.verify') }}
             </span>
-          </div>
+          </span>
         </a>
       </li>
     </ul>

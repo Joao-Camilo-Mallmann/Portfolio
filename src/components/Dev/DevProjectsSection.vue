@@ -83,33 +83,14 @@ const projects = computed(() => {
 </script>
 
 <template>
-  <div class="mb-12 text-center">
+  <div class="mb-12 xl:mb-16">
     <h2
       id="projects-heading"
-      v-motion
-      :initial="{ opacity: 0, x: -40 }"
-      :visible-once="{
-        opacity: 1,
-        x: 0,
-        transition: { type: 'spring', stiffness: 150, damping: 15 },
-      }"
-      class="mb-3 flex items-center justify-center gap-3 bg-linear-to-r from-dev via-blue-400 to-blue-200 bg-clip-text text-3xl font-bold text-balance text-transparent"
+      class="font-display text-4xl font-medium tracking-tight text-balance text-fg md:text-6xl"
     >
-      <i class="pi pi-folder text-dev text-2xl"></i>
       {{ t('devProjects.mainTitle') }}
     </h2>
-    <p
-      v-motion
-      :initial="{ opacity: 0, y: 12 }"
-      :visible-once="{
-        opacity: 1,
-        y: 0,
-        transition: { type: 'spring', stiffness: 150, damping: 15, delay: 100 },
-      }"
-      class="text-fg-muted text-lg text-pretty tracking-wide"
-    >
-      {{ t('devProjects.subtitle') }}
-    </p>
+    <p class="mt-4 text-lg text-pretty text-fg-muted">{{ t('devProjects.subtitle') }}</p>
   </div>
 
   <!-- Em tela pequena os principais vêm primeiro; no PC ficam maiores, entre os outros -->
