@@ -178,6 +178,7 @@ onBeforeUnmount(() => {
             <span
               class="name-3d block origin-left transition-transform duration-100"
               :style="nameStyle"
+              :data-name="`${t('home.hero.nameFirst')}\n${t('home.hero.nameLast')}`"
             >
               {{ t('home.hero.nameFirst') }}&#32;<br />{{ t('home.hero.nameLast') }}
             </span>
@@ -346,6 +347,7 @@ onBeforeUnmount(() => {
 
 /* Profundidade leve: camadas de sombra em azul e laranja formam um relevo */
 .name-3d {
+  position: relative;
   text-shadow:
     1px 1px 0 color-mix(in srgb, var(--color-dev) 55%, transparent),
     2px 2px 0 color-mix(in srgb, var(--color-dev) 40%, transparent),
@@ -354,15 +356,24 @@ onBeforeUnmount(() => {
     6px 10px 24px rgba(0, 0, 0, 0.55);
 }
 
-.shimmer-title::after {
-  content: '';
+/* Reflexo prateado que passa só dentro das letras: uma cópia do nome, recortada pelo texto */
+.name-3d::after {
+  content: attr(data-name) / '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transform: translateX(-100%);
+  inset: 0;
+  white-space: pre;
+  text-shadow: none;
+  color: transparent;
+  background: linear-gradient(
+      105deg,
+      transparent 40%,
+      color-mix(in srgb, var(--color-dev) 35%, var(--color-fg-muted)) 47%,
+      white 50%,
+      color-mix(in srgb, var(--color-dev) 35%, var(--color-fg-muted)) 53%,
+      transparent 60%
+    )
+    no-repeat 110% 0 / 250% 100%;
+  background-clip: text;
   animation: shimmer 4s ease-in-out infinite;
   animation-delay: 3.6s;
   pointer-events: none;
@@ -370,20 +381,20 @@ onBeforeUnmount(() => {
 
 @keyframes shimmer {
   0% {
-    transform: translateX(-100%);
+    background-position: 110% 0;
   }
   40%,
   100% {
-    transform: translateX(267%);
+    background-position: -10% 0;
   }
 }
 
-.is-paused .shimmer-title::after {
+.is-paused .name-3d::after {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer-title::after {
+  .name-3d::after {
     animation: none;
   }
   .door,
