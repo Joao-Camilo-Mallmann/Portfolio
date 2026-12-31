@@ -316,6 +316,62 @@
       ]
     },
     {
+      "id": "beautiful-pumpkin-land-claims",
+      "title": {
+        "pt-BR": "Beautiful Pumpkin Land Claims ⛏️",
+        "en": "Beautiful Pumpkin Land Claims ⛏️"
+      },
+      "image": "/img/land-claims.webp",
+      "imageAlt": {
+        "pt-BR": "Vila no Minecraft com as bordas dos terrenos desenhadas no chão",
+        "en": "Minecraft village with land borders drawn on the ground"
+      },
+      "description": {
+        "pt-BR": "Plugin para servidores de Minecraft que resolve um problema real de usabilidade: saber onde cada terreno começa, onde termina e de quem é. Redesenho de um plugin existente, com bordas no chão, um padrão para cada tipo de dono (funciona para daltônicos) e prévia antes de criar. Em uso no servidor da faculdade.",
+        "en": "Plugin for Minecraft servers that solves a real usability problem: knowing where each plot of land starts, where it ends and who owns it. A redesign of an existing plugin, with borders on the ground, a pattern for each type of owner (works for colorblind players) and a preview before claiming. In use on my university's server."
+      },
+      "statusType": "public",
+      "devStatusType": "completed",
+      "featuredLevel": "primary",
+      "year": 2026,
+      "colors": {
+        "from": "#3c8527",
+        "to": "#1f5a2e"
+      },
+      "tags": [
+        {
+          "label": "Rust",
+          "color": "#e05d44"
+        },
+        {
+          "label": "WebAssembly",
+          "color": "#9d8cff"
+        },
+        {
+          "label": "UX",
+          "color": "#ec4899"
+        },
+        {
+          "label": "Minecraft",
+          "color": "#6cc24a"
+        }
+      ],
+      "links": [
+        {
+          "labelKey": "watchTrailer",
+          "icon": "pi pi-youtube",
+          "url": "https://youtu.be/_gzaqKG3nE4",
+          "type": "primary"
+        },
+        {
+          "labelKey": "code",
+          "icon": "pi pi-github",
+          "url": "https://github.com/Joao-Camilo-Mallmann/beautiful-pumpkin-land-claims",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
       "id": "industrial-dashboard",
       "title": {
         "pt-BR": "Dashboard de Monitoramento Industrial",
