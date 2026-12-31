@@ -7,7 +7,7 @@ const { t, locale } = useI18n()
 const githubProfileUrl = profile.identity.links.github
 
 const projects = computed(() => {
-  const currentLocale = locale.value === 'en' ? 'en' : 'pt-BR'
+  const currentLocale = locale.value === 'en-us' ? 'en' : 'pt-BR'
   return profile.projects.map((project) => ({
     ...project,
     title: project.title[currentLocale] ?? project.title['pt-BR'],
