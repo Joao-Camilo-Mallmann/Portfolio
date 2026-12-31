@@ -84,6 +84,7 @@ export default {
     visitSite: 'Visitar Site',
     viewSite: 'Ver Site',
     watchTrailer: 'Assistir Trailer',
+    readPost: 'Ler o post no LinkedIn',
     code: 'Código',
     completed: 'Concluído',
     inProgress: 'Em Andamento',
