@@ -8,7 +8,7 @@ import { computed } from 'vue'
 const { t, locale } = useI18n()
 
 const currentDevProfile = computed(
-  () => profile.devProfile[locale.value] ?? profile.devProfile['pt-BR'],
+  () => profile.devProfile[locale.value === 'en-us' ? 'en' : 'pt-BR'],
 )
 const courses = computed(() => currentDevProfile.value.courses)
 const tasks = computed(() => currentDevProfile.value.jobTasks)
