@@ -24,13 +24,7 @@ useSeoHead({
 
 <template>
   <page-layout :label="t('home.ariaLabel')">
-    <!-- Banner: luz azul no lado Dev e laranja no lado Editor, sempre no mesmo lugar -->
-    <div
-      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-svh bg-[radial-gradient(ellipse_55%_60%_at_8%_12%,color-mix(in_srgb,var(--color-dev)_26%,transparent),transparent),radial-gradient(ellipse_55%_60%_at_92%_12%,color-mix(in_srgb,var(--color-editor)_22%,transparent),transparent)]"
-      aria-hidden="true"
-    ></div>
-
-    <!-- Luzes soltas pelo resto da página, nas duas cores do portfólio -->
+    <!-- Luzes de fundo nas duas cores do portfólio -->
     <template v-for="i in 6" :key="`dev-light-${i}`">
       <background-lights color="var(--color-dev)" />
     </template>
