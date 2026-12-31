@@ -13,6 +13,8 @@ const projects = computed(() => {
     title: project.title[currentLocale] ?? project.title['pt-BR'],
     imageAlt: project.imageAlt[currentLocale] ?? project.imageAlt['pt-BR'],
     description: project.description[currentLocale] ?? project.description['pt-BR'],
+    // O card inteiro leva ao código; projeto sem repositório público fica sem link
+    githubUrl: project.links.find((link) => link.labelKey === 'code')?.url,
     links: project.links.map((link) => ({
       ...link,
       label: t(`devProjects.${link.labelKey}`),
@@ -142,12 +144,12 @@ const getTagChipStyle = (tag) => {
   </div>
 
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-    <div
+    <article
       v-for="(project, index) in projects"
       :key="index"
       v-motion
       :class="[
-        'group shadow-sm ring-1 ring-inset ring-white/5 border border-border bg-surface-100/35 rounded-2xl flex flex-col overflow-hidden',
+        'project-card group relative shadow-sm ring-1 ring-inset ring-white/5 border border-border bg-surface-100/35 rounded-2xl flex flex-col overflow-hidden',
         'hover:border-dev/20 hover:shadow-[0_0_24px_-4px_rgba(77,145,234,0.15)] transition-[border-color,box-shadow] duration-300',
         getProjectCardClass(project),
       ]"
@@ -209,7 +211,16 @@ const getTagChipStyle = (tag) => {
       <!-- Conteúdo do card -->
       <div class="p-5 flex-1 flex flex-col">
         <h3 class="font-semibold text-fg text-balance mb-2" :class="getProjectTitleClass(project)">
-          {{ project.title }}
+          <a
+            v-if="project.githubUrl"
+            :href="project.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card-link"
+          >
+            {{ project.title }}
+          </a>
+          <template v-else>{{ project.title }}</template>
         </h3>
 
         <div class="space-y-3 flex-1">
@@ -246,7 +257,8 @@ const getTagChipStyle = (tag) => {
             </span>
           </div>
 
-          <div class="flex gap-1.5">
+          <div class="flex gap-2">
+            <!-- z-20: cada botão fica acima do link do card e mantém o próprio destino -->
             <a
               v-for="link in project.links"
               :key="link.url"
@@ -256,10 +268,10 @@ const getTagChipStyle = (tag) => {
               rel="noopener noreferrer"
               :aria-label="link.label"
               :title="link.label"
-              class="p-2 min-w-10 min-h-10 flex items-center justify-center border border-border rounded-lg bg-transparent text-fg hover:border-dev/30 hover:text-dev transition-colors duration-200 cursor-pointer"
+              class="relative z-20 p-3 min-w-12 min-h-12 flex items-center justify-center border border-border rounded-xl bg-surface-100 text-fg hover:border-dev/30 hover:text-dev transition-colors duration-200 cursor-pointer"
               :tapped="{ scale: 0.96 }"
             >
-              <i :class="link.icon" class="text-sm"></i>
+              <i :class="link.icon" class="text-xl"></i>
             </a>
             <span
               v-if="project.links.length === 0"
@@ -270,7 +282,7 @@ const getTagChipStyle = (tag) => {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 
   <div
@@ -302,4 +314,21 @@ const getTagChipStyle = (tag) => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+/* Estica a área de clique do título por todo o card */
+.project-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.project-card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.project-card-link:focus-visible) {
+  outline: 2px solid var(--color-dev);
+  outline-offset: 3px;
+}
+</style>
